@@ -1,0 +1,44 @@
+import { Clock, Mail, MapPin, Phone } from 'lucide-react'
+import { SITE } from '../data/site'
+import { waLink, GENERAL_WA } from '../lib/whatsapp'
+import EnquiryForm from './EnquiryForm'
+import { WhatsAppIcon } from './Icon'
+
+export default function ContactBlock({ source = 'Contact' }) {
+  const items = [
+    { icon: Phone, label: 'Phone', value: SITE.phone, href: `tel:${SITE.phone.replace(/\s/g, '')}` },
+    { icon: Mail, label: 'Email', value: SITE.email, href: `mailto:${SITE.email}` },
+    { icon: MapPin, label: 'Address', value: SITE.address },
+    { icon: Clock, label: 'Hours', value: SITE.hours },
+  ]
+  return (
+    <div className="grid gap-8 lg:grid-cols-5">
+      <div className="space-y-4 lg:col-span-2">
+        {items.map((i) => (
+          <div key={i.label} className="card flex items-start gap-4 p-5">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-royal/10 text-royal"><i.icon className="h-5 w-5" /></span>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-soft">{i.label}</p>
+              {i.href ? <a href={i.href} className="font-semibold text-navy hover:text-royal">{i.value}</a> : <p className="font-semibold text-navy">{i.value}</p>}
+            </div>
+          </div>
+        ))}
+        <a href={waLink(GENERAL_WA)} target="_blank" rel="noopener noreferrer" className="btn-wa w-full !py-3.5"><WhatsAppIcon /> Chat on WhatsApp</a>
+        <div className="card overflow-hidden">
+          <iframe
+            title="AJ Edutech location map"
+            src={`https://www.google.com/maps?q=${encodeURIComponent(SITE.mapQuery)}&output=embed`}
+            className="h-56 w-full border-0"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </div>
+      </div>
+      <div className="card p-6 sm:p-8 lg:col-span-3">
+        <h3 className="font-display text-2xl font-bold text-navy">Send us an enquiry</h3>
+        <p className="mb-6 mt-1 text-slate-soft">Get course details, fees and the next batch date.</p>
+        <EnquiryForm source={source} />
+      </div>
+    </div>
+  )
+}

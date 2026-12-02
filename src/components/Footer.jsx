@@ -1,0 +1,50 @@
+import { Link } from 'react-router-dom'
+import { Mail, MapPin, Phone } from 'lucide-react'
+import Logo from './Logo'
+import { SITE } from '../data/site'
+import { COURSES } from '../data/courses'
+
+export default function Footer() {
+  return (
+    <footer className="relative overflow-hidden bg-navy text-white">
+      <div className="grid-lines pointer-events-none absolute inset-0 opacity-50" />
+      <div className="container-x relative grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <Logo dark className="h-16 sm:h-20" />
+          <p className="mt-5 max-w-xs text-sm text-white/60">{SITE.tagline}</p>
+          <p className="mt-3 max-w-xs text-sm text-white/60">Practical, project-based training in AI, programming, web, digital marketing and hardware.</p>
+        </div>
+        <div>
+          <h3 className="mb-4 text-sm font-semibold uppercase tracking-widest text-gold">Courses</h3>
+          <ul className="space-y-2.5 text-sm text-white/70">
+            {COURSES.map((c) => (
+              <li key={c.slug}><Link className="hover:text-white" to={`/courses/${c.slug}`}>{c.short}</Link></li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 className="mb-4 text-sm font-semibold uppercase tracking-widest text-gold">Explore</h3>
+          <ul className="space-y-2.5 text-sm text-white/70">
+            {[['/course-finder', 'AI Course Finder'], ['/projects', 'Student Projects'], ['/about', 'About Us'], ['/blog', 'Blog'], ['/contact', 'Contact']].map(([to, l]) => (
+              <li key={to}><Link className="hover:text-white" to={to}>{l}</Link></li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 className="mb-4 text-sm font-semibold uppercase tracking-widest text-gold">Contact</h3>
+          <ul className="space-y-3 text-sm text-white/70">
+            <li className="flex gap-3"><Phone className="h-4 w-4 shrink-0 text-gold" /><a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a></li>
+            <li className="flex gap-3"><Mail className="h-4 w-4 shrink-0 text-gold" /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+            <li className="flex gap-3"><MapPin className="h-4 w-4 shrink-0 text-gold" /><span>{SITE.address}</span></li>
+          </ul>
+        </div>
+      </div>
+      <div className="relative border-t border-white/10">
+        <div className="container-x flex flex-col items-center justify-between gap-2 py-6 text-xs text-white/45 sm:flex-row">
+          <p>© {new Date().getFullYear()} {SITE.name} All rights reserved.</p>
+          <p>Learn Today • Build Skills • Create Tomorrow</p>
+        </div>
+      </div>
+    </footer>
+  )
+}

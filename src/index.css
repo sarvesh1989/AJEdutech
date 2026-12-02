@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #071A3D;
+  --color-navy-2: #0A2350;
+  --color-royal: #0B45A8;
+  --color-royal-2: #1A5CD6;
+  --color-gold: #FFD21F;
+  --color-gold-2: #F5C400;
+  --color-mist: #F5F8FF;
+  --color-ink: #0E1B33;
+  --color-slate-soft: #5B6B86;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", "Hind", ui-sans-serif, system-ui, sans-serif;
+  --font-hindi: "Hind", "Plus Jakarta Sans", sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, .font-display { font-family: var(--font-display), "Hind"; letter-spacing: -0.02em; }
+.font-hindi { font-family: var(--font-hindi); letter-spacing: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; border-radius: 6px; }
+
+@utility container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed; }
+@utility btn-gold { @apply btn bg-gold text-navy shadow-[0_8px_24px_-8px_rgba(255,210,31,0.7)] hover:bg-gold-2 hover:-translate-y-0.5; }
+@utility btn-blue { @apply btn bg-royal text-white shadow-[0_8px_24px_-8px_rgba(11,69,168,0.8)] hover:bg-royal-2 hover:-translate-y-0.5; }
+@utility btn-ghost { @apply btn border border-white/20 bg-white/5 text-white backdrop-blur hover:bg-white/10; }
+@utility btn-outline { @apply btn border border-royal/20 bg-white text-royal hover:border-royal/50 hover:bg-mist; }
+@utility btn-wa { @apply btn bg-[#25D366] text-white hover:bg-[#1ebe5a]; }
+@utility eyebrow { @apply inline-flex items-center gap-2 rounded-full border border-royal/15 bg-royal/5 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-royal; }
+@utility eyebrow-dark { @apply inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-gold; }
+@utility card { @apply rounded-2xl border border-slate-200/80 bg-white shadow-[0_1px_2px_rgba(7,26,61,0.04),0_12px_32px_-16px_rgba(7,26,61,0.18)]; }
+@utility glass { @apply rounded-2xl border border-white/10 bg-white/[0.06] backdrop-blur-xl; }
+@utility input { @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-ink placeholder:text-slate-400 outline-none transition focus:border-royal focus:ring-4 focus:ring-royal/10; }
+@utility label { @apply mb-1.5 block text-sm font-medium text-ink; }
+@utility chip { @apply inline-flex items-center rounded-full bg-mist px-2.5 py-1 text-xs font-medium text-royal; }
+
+.bg-hero {
+  background:
+    radial-gradient(60% 60% at 80% 20%, rgba(26, 92, 214, 0.45) 0%, rgba(7, 26, 61, 0) 60%),
+    radial-gradient(40% 50% at 10% 90%, rgba(11, 69, 168, 0.35) 0%, rgba(7, 26, 61, 0) 60%),
+    #071A3D;
+}
+.grid-lines {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+@keyframes pulse-node { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes dash { to { stroke-dashoffset: -40; } }
+.node-pulse { animation: pulse-node 3s ease-in-out infinite; }
+.edge-flow { stroke-dasharray: 4 6; animation: dash 2.4s linear infinite; }
+@keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.floaty { animation: floaty 6s ease-in-out infinite; }
