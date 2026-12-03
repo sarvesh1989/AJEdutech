@@ -12,7 +12,8 @@
   --color-slate-soft: #5B6B86;
   --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", "Hind", ui-sans-serif, system-ui, sans-serif;
-  --font-hindi: "Hind", "Plus Jakarta Sans", sans-serif;
+  --font-hindi: "Hind", "Mukta Mahee", "Plus Jakarta Sans", sans-serif;
+  --font-punjabi: "Mukta Mahee", "Hind", "Plus Jakarta Sans", sans-serif;
 }
 
 html { scroll-behavior: smooth; }
@@ -24,6 +25,15 @@ body {
 }
 h1, h2, h3, h4, .font-display { font-family: var(--font-display), "Hind"; letter-spacing: -0.02em; }
 .font-hindi { font-family: var(--font-hindi); letter-spacing: 0; }
+.font-punjabi { font-family: var(--font-punjabi); letter-spacing: 0; }
+
+/* Tagline ticker: slides left by half its width (one row) and repeats seamlessly */
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ticker-track { animation: ticker 40s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; flex-wrap: wrap; width: 100%; justify-content: center; }
+  .ticker-track > [aria-hidden] { display: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

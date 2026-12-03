@@ -16,3 +16,23 @@ export function waToNumber(phone, message) {
   if (digits.length === 10) digits = '91' + digits
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`
 }
+
+// Website form → institute's WhatsApp, with the visitor's details pre-filled.
+export function enquiryWaMessage({ name, phone, email, courseName, message, extra }) {
+  const details = [
+    `Name: ${name.trim()}`,
+    `Mobile: ${phone.trim()}`,
+    email?.trim() ? `Email: ${email.trim()}` : null,
+    courseName ? `Course: ${courseName}` : null,
+    extra || null,
+    message?.trim() ? `Message: ${message.trim()}` : null,
+  ].filter(Boolean)
+  return ['Hello AJ Edutech, I would like to enquire about a course.', '', ...details, '', 'Please share fees and the next batch details.'].join('\n')
+}
+
+// Call directly inside the submit handler (before any await) so the browser doesn't block the new tab.
+export function openWhatsApp(url) {
+  const w = window.open(url, '_blank')
+  if (w) w.opener = null
+  else window.location.href = url
+}

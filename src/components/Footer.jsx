@@ -10,9 +10,8 @@ export default function Footer() {
       <div className="grid-lines pointer-events-none absolute inset-0 opacity-50" />
       <div className="container-x relative grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <Logo dark className="h-16 sm:h-20" />
-          <p className="mt-5 max-w-xs text-sm text-white/60">{SITE.tagline}</p>
-          <p className="mt-3 max-w-xs text-sm text-white/60">Practical, project-based training in AI, programming, web, digital marketing and hardware.</p>
+          <Logo variant="full" dark className="h-28 sm:h-32" />
+          <p className="mt-5 max-w-xs text-sm text-white/60">Practical, project-based training in AI, programming, web, digital marketing and chip-level laptop repair.</p>
         </div>
         <div>
           <h3 className="mb-4 text-sm font-semibold uppercase tracking-widest text-gold">Courses</h3>
@@ -33,9 +32,9 @@ export default function Footer() {
         <div>
           <h3 className="mb-4 text-sm font-semibold uppercase tracking-widest text-gold">Contact</h3>
           <ul className="space-y-3 text-sm text-white/70">
-            <li className="flex gap-3"><Phone className="h-4 w-4 shrink-0 text-gold" /><a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a></li>
+            <li className="flex gap-3"><Phone className="h-4 w-4 shrink-0 text-gold" /><span className="flex flex-col">{SITE.phones.map((p) => <a key={p} href={`tel:${p.replace(/\s/g, '')}`} className="hover:text-white">{p}</a>)}</span></li>
             <li className="flex gap-3"><Mail className="h-4 w-4 shrink-0 text-gold" /><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-            <li className="flex gap-3"><MapPin className="h-4 w-4 shrink-0 text-gold" /><span>{SITE.address}</span></li>
+            <li className="flex gap-3"><MapPin className="h-4 w-4 shrink-0 text-gold" /><span><span className="block font-semibold text-white">{SITE.addressLabel}</span>{SITE.address}</span></li>
           </ul>
         </div>
       </div>

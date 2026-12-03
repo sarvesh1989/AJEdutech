@@ -1,5 +1,6 @@
 // Data layer. Uses Supabase when env vars are set, otherwise falls back to browser localStorage (demo mode).
 import { supabase, isDemoMode } from './supabase'
+import { normalizePhone } from './phone'
 
 const LS = { leads: 'aj_enquiries', auth: 'aj_demo_admin' }
 const read = (k) => { try { return JSON.parse(localStorage.getItem(k)) || [] } catch { return [] } }
@@ -10,7 +11,7 @@ const uid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now() +
 export async function createEnquiry(input) {
   const row = {
     name: input.name.trim(),
-    phone: input.phone.trim(),
+    phone: normalizePhone(input.phone),
     email: input.email?.trim() || null,
     course: input.course || null,
     source: input.source || 'Website',

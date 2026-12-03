@@ -1,20 +1,21 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import {
-  ArrowRight, Award, BookOpenCheck, Briefcase, Check, ChevronLeft, ChevronRight,
-  Compass, Hammer, MousePointerClick, PhoneCall, Quote, Rocket, Sparkles, Users, Wrench, GraduationCap,
+  ArrowRight, Award, BookOpenCheck, Briefcase, Check,
+  Compass, Hammer, MousePointerClick, PhoneCall, Rocket, Sparkles, Users, Wrench, GraduationCap,
 } from 'lucide-react'
 import HeroVisual from '../components/HeroVisual'
+import BrandBanner from '../components/BrandBanner'
+import TaglineTicker from '../components/TaglineTicker'
 import SectionHeading from '../components/SectionHeading'
 import Reveal from '../components/Reveal'
 import CourseCard from '../components/CourseCard'
 import ProjectGallery from '../components/ProjectGallery'
 import CourseFinder from '../components/CourseFinder'
 import ContactBlock from '../components/ContactBlock'
+import Testimonials from '../components/Testimonials'
 import { WhatsAppIcon } from '../components/Icon'
 import { COURSES, getCourse } from '../data/courses'
-import { TESTIMONIALS } from '../data/testimonials'
 import { waLink, GENERAL_WA } from '../lib/whatsapp'
 import { useSeo } from '../lib/seo'
 
@@ -24,25 +25,39 @@ function Hero() {
   return (
     <section className="bg-hero relative overflow-hidden pt-[72px]">
       <div className="grid-lines pointer-events-none absolute inset-0" />
+      <TaglineTicker />
       <div className="container-x relative grid items-center gap-12 py-16 lg:grid-cols-[1.05fr_1fr] lg:py-24">
         <div>
-          <motion.span {...fade(0)} className="eyebrow-dark font-hindi !text-sm !normal-case !tracking-normal"><Sparkles className="h-3.5 w-3.5" /> सीखो आज • आगे बढ़ो कल</motion.span>
-          <motion.h1 {...fade(0.08)} style={{ letterSpacing: '0.005em', wordSpacing: '0.08em' }} className="font-hindi mt-6 text-[40px] font-extrabold leading-[1.2] text-white sm:text-6xl xl:text-[64px]">
+          <motion.span {...fade(0)} className="eyebrow-dark !text-sm !normal-case !tracking-normal">
+            <Sparkles className="h-3.5 w-3.5" />
+            <span lang="hi" className="font-hindi">सीखो आज</span> •
+            <span lang="pa" className="font-punjabi">ਸਿੱਖੋ ਅੱਜ</span> •
+            <span>Learn Today</span>
+          </motion.span>
+
+          {/* Main hook (Hindi) */}
+          <motion.h1 {...fade(0.08)} lang="hi" className="font-hindi mt-6 text-[42px] font-bold leading-[1.15] text-white sm:text-6xl xl:text-[66px]">
             कहाँ भटक रहे हो?
-            <span className="relative mt-2 block w-fit sm:whitespace-nowrap">
-              <span className="relative z-10 bg-gradient-to-r from-gold via-[#FFE680] to-gold bg-clip-text text-transparent">AJ EDUTECH आओ!</span>
-              <span className="absolute -inset-x-3 bottom-1 -z-0 h-4 rounded-full bg-gold/25 blur-[2px] sm:h-5" aria-hidden="true" />
+            <span className="relative mt-1 block w-fit sm:whitespace-nowrap">
+              <span className="bg-gradient-to-r from-gold via-[#FFE680] to-gold bg-clip-text text-transparent">AJ EDUTECH आओ!</span>
+              <span className="absolute -bottom-1 left-0 h-1.5 w-full rounded-full bg-gradient-to-r from-gold via-gold/60 to-transparent" aria-hidden="true" />
             </span>
           </motion.h1>
-          <motion.p {...fade(0.14)} className="font-hindi mt-5 max-w-xl text-xl font-semibold text-white sm:text-2xl">
-            अपने भविष्य का सही रास्ता अपनाओ!
-          </motion.p>
-          <motion.p {...fade(0.18)} className="font-hindi mt-3 max-w-xl text-lg leading-relaxed text-white/75">
-            कौशल विकास सीखो, अपने करियर को दिशा दो और रोजगार के अवसरों की ओर बढ़ो।
-          </motion.p>
-          <motion.div {...fade(0.22)} className="mt-6 max-w-xl border-l-2 border-gold/60 pl-4">
-            <p className="font-display text-lg font-bold text-white">Build In-Demand Tech Skills. <span className="text-gold">Create Your Future.</span></p>
-            <p className="mt-1 text-sm leading-relaxed text-white/60">Learn Artificial Intelligence, Programming, Digital Marketing and practical technology skills with hands-on training.</p>
+
+          {/* Hindi + Punjabi taglines */}
+          <motion.div {...fade(0.14)} className="mt-7 max-w-xl space-y-1.5">
+            <p lang="hi" className="font-hindi text-2xl font-bold leading-snug text-white sm:text-[28px]">
+              हुनर सीखो, <span className="text-gold">भविष्य बनाओ!</span>
+            </p>
+            <p lang="pa" className="font-punjabi text-xl font-bold leading-snug text-white/90 sm:text-2xl">
+              ਸਹੀ ਹੁਨਰ, ਪੱਕਾ ਭਵਿੱਖ — <span className="text-gold">AJ EDUTECH</span> ਦੇ ਨਾਲ!
+            </p>
+          </motion.div>
+
+          {/* English */}
+          <motion.div {...fade(0.2)} className="mt-5 max-w-xl border-l-2 border-gold/60 pl-4">
+            <p className="font-display text-lg font-bold text-white sm:text-xl">Learn Skills. Build Careers. <span className="text-gold">Create Your Future.</span></p>
+            <p className="mt-1 text-sm leading-relaxed text-white/60">Hands-on training in AI, Programming, Web Designing, Digital Marketing and Chip-Level Laptop Repair, in Chandigarh.</p>
           </motion.div>
           <motion.div {...fade(0.24)} className="mt-9 flex flex-wrap gap-3">
             <Link to="/courses" className="btn-gold !px-6 !py-3.5 text-base">Explore Courses <ArrowRight className="h-4 w-4" /></Link>
@@ -56,11 +71,6 @@ function Hero() {
         <motion.div initial={reduce ? false : { opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 1, delay: 0.2 }}>
           <HeroVisual />
         </motion.div>
-      </div>
-      <div className="relative border-t border-white/10 bg-white/[0.03]">
-        <div className="container-x flex flex-wrap items-center justify-center gap-x-10 gap-y-3 py-5 text-sm font-medium text-white/55">
-          {COURSES.map((c) => <Link key={c.slug} to={`/courses/${c.slug}`} className="transition hover:text-gold">{c.short}</Link>)}
-        </div>
       </div>
     </section>
   )
@@ -223,39 +233,6 @@ function Finder() {
   )
 }
 
-function Testimonials() {
-  const items = TESTIMONIALS.length
-    ? TESTIMONIALS
-    : [1, 2, 3].map((n) => ({ placeholder: true, name: `Student name ${n}`, course: COURSES[n - 1].slug, quote: 'Genuine student feedback will appear here once shared by our students. This is a placeholder.' }))
-  const [i, setI] = useState(0)
-  const go = (d) => setI((i + d + items.length) % items.length)
-  return (
-    <section className="bg-white py-24">
-      <div className="container-x">
-        <SectionHeading eyebrow="Student Stories" title="What our students say" />
-        <div className="mx-auto max-w-3xl">
-          <div className="card relative overflow-hidden p-8 sm:p-12">
-            {items[i].placeholder && <span className="absolute right-4 top-4 rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">Placeholder</span>}
-            <Quote className="h-10 w-10 text-gold" />
-            <p className="mt-4 font-display text-xl leading-relaxed text-navy sm:text-2xl">“{items[i].quote}”</p>
-            <div className="mt-8 flex items-center gap-4">
-              <span className="grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-royal to-navy font-bold text-white">{items[i].name[0]}</span>
-              <div>
-                <p className="font-semibold text-navy">{items[i].name}</p>
-                <p className="text-sm text-slate-soft">{getCourse(items[i].course)?.short}</p>
-              </div>
-            </div>
-          </div>
-          <div className="mt-6 flex items-center justify-center gap-4">
-            <button onClick={() => go(-1)} className="grid h-11 w-11 place-items-center rounded-full border border-slate-200 hover:border-royal hover:text-royal" aria-label="Previous testimonial"><ChevronLeft className="h-5 w-5" /></button>
-            <div className="flex gap-2">{items.map((_, k) => <span key={k} className={`h-2 rounded-full transition-all ${k === i ? 'w-6 bg-royal' : 'w-2 bg-slate-300'}`} />)}</div>
-            <button onClick={() => go(1)} className="grid h-11 w-11 place-items-center rounded-full border border-slate-200 hover:border-royal hover:text-royal" aria-label="Next testimonial"><ChevronRight className="h-5 w-5" /></button>
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
 
 export function AdmissionCTA() {
   return (
@@ -294,10 +271,11 @@ function Contact() {
 }
 
 export default function Home() {
-  useSeo({ description: 'AJ Edutech — practical training in Artificial Intelligence, Programming, Web Designing, Digital Marketing, Social Media Marketing and Laptop Repair.' })
+  useSeo({ description: 'AJ Edutech — practical training in Artificial Intelligence, Programming, Web Designing, Digital Marketing, Social Media Marketing and Laptop & Chip-Level Repair.' })
   return (
     <>
       <Hero />
+      <BrandBanner />
       <Courses />
       <FeaturedAI />
       <Why />

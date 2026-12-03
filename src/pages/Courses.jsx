@@ -8,7 +8,7 @@ import { AdmissionCTA } from './Home'
 import { useSeo } from '../lib/seo'
 
 export default function Courses() {
-  useSeo({ title: 'Courses', description: 'Explore AJ Edutech courses — AI, Programming, Web Designing, Digital Marketing, Social Media Marketing and Laptop Repair.' })
+  useSeo({ title: 'Courses', description: 'Explore AJ Edutech courses — AI, Programming, Web Designing, Digital Marketing, Social Media Marketing and Laptop & Chip-Level Repair.' })
   return (
     <>
       <PageHero eyebrow="All Courses" title="Professional courses for in-demand skills" text="Practical programs with structured curricula, real projects and mentor support.">

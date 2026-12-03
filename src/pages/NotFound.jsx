@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { useSeo } from '../lib/seo'
 
 export default function NotFound() {
-  useSeo({ title: 'Page not found' })
+  useSeo({ title: 'Page not found', description: 'This page could not be found. Explore AJ Edutech courses or go back to the home page.' })
   return (
     <section className="bg-hero grid min-h-[80vh] place-items-center px-6 pt-24 text-center">
       <div>

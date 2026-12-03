@@ -26,7 +26,7 @@ function Login({ onDone }) {
   return (
     <div className="bg-hero grid min-h-screen place-items-center px-5">
       <div className="w-full max-w-md">
-        <div className="mb-8 flex justify-center"><Logo dark className="h-24" /></div>
+        <div className="mb-8 flex justify-center"><Logo variant="full" dark className="h-32" /></div>
         <form onSubmit={submit} className="card space-y-4 p-8">
           <h1 className="font-display text-2xl font-bold text-navy">Admin sign in</h1>
           {isDemoMode ? (

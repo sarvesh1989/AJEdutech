@@ -43,7 +43,7 @@ export default function Dashboard() {
   if (!leads) return <Loader2 className="mx-auto mt-20 h-8 w-8 animate-spin text-royal" />
 
   const count = (s) => (s === 'Total' ? leads.length : leads.filter((l) => l.status === s).length)
-  const today = new Date().toISOString().slice(0, 10)
+  const today = new Date().toLocaleDateString('en-CA') // local YYYY-MM-DD
   const followUps = leads.filter((l) => l.follow_up_date && l.follow_up_date <= today && !['Enrolled', 'Closed'].includes(l.status))
   const sources = Object.entries(leads.reduce((a, l) => ({ ...a, [l.source]: (a[l.source] || 0) + 1 }), {})).map(([k, v]) => ({ k, v })).sort((a, b) => b.v - a.v)
   const byCourse = COURSES.map((c) => ({ k: c.short, v: leads.filter((l) => l.course === c.slug).length }))

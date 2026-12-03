@@ -6,9 +6,9 @@ import { WhatsAppIcon } from './Icon'
 
 export default function ContactBlock({ source = 'Contact' }) {
   const items = [
-    { icon: Phone, label: 'Phone', value: SITE.phone, href: `tel:${SITE.phone.replace(/\s/g, '')}` },
+    { icon: Phone, label: 'Phone', phones: SITE.phones },
     { icon: Mail, label: 'Email', value: SITE.email, href: `mailto:${SITE.email}` },
-    { icon: MapPin, label: 'Address', value: SITE.address },
+    { icon: MapPin, label: SITE.addressLabel, value: SITE.address },
     { icon: Clock, label: 'Hours', value: SITE.hours },
   ]
   return (
@@ -19,7 +19,11 @@ export default function ContactBlock({ source = 'Contact' }) {
             <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-royal/10 text-royal"><i.icon className="h-5 w-5" /></span>
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-soft">{i.label}</p>
-              {i.href ? <a href={i.href} className="font-semibold text-navy hover:text-royal">{i.value}</a> : <p className="font-semibold text-navy">{i.value}</p>}
+              {i.phones ? (
+                <div className="flex flex-col">
+                  {i.phones.map((p) => <a key={p} href={`tel:${p.replace(/\s/g, '')}`} className="font-semibold text-navy hover:text-royal">{p}</a>)}
+                </div>
+              ) : i.href ? <a href={i.href} className="font-semibold text-navy hover:text-royal">{i.value}</a> : <p className="font-semibold text-navy">{i.value}</p>}
             </div>
           </div>
         ))}

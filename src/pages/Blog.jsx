@@ -9,7 +9,7 @@ const UPCOMING = [
   { t: 'C vs C++ vs Python: which language should you learn first?', c: 'Programming' },
   { t: 'SEO basics every small business owner should know', c: 'Digital Marketing' },
   { t: 'Building your first portfolio website, step by step', c: 'Web Designing' },
-  { t: 'Common laptop problems and how technicians diagnose them', c: 'Laptop Repair' },
+  { t: 'Chip-level laptop repair: how technicians trace a no-power fault', c: 'Laptop & Chip-Level Repair' },
   { t: 'Instagram Reels strategy for local brands', c: 'Social Media' },
 ]
 

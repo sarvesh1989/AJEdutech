@@ -5,12 +5,14 @@ export const SITE = {
   tagline: 'Learn Today • Build Skills • Create Tomorrow',
   url: 'https://ajedutech.in', // TODO: real domain
   // WhatsApp number in international format, digits only (e.g. 919876543210)
-  whatsapp: '910000000000', // TODO: real WhatsApp number
-  phone: '+91 00000 00000', // TODO: real phone
+  whatsapp: '919041188399',
+  phones: ['+91 90411 88399', '+91 90411 88499'],
+  get phone() { return this.phones[0] },
   email: 'info@ajedutech.in', // TODO: real email
-  address: 'AJ Edutech Pvt. Ltd., SCO 90, First Floor, Sector 40-C, Chandigarh, India',
+  addressLabel: 'Head Office – Chandigarh',
+  address: 'SCO 90, First Floor, Sector 40-C, Chandigarh, India',
   mapQuery: 'SCO 90, Sector 40-C, Chandigarh',
-  hours: 'Mon – Sat · 9:00 AM – 7:00 PM',
+  hours: 'Mon – Sat · 10:00 AM – 6:00 PM',
 }
 
 export const NAV = [

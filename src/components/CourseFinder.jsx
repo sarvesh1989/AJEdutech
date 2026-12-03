@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowLeft, Bot, Check, Clock, RotateCcw, Sparkles, Loader2, PhoneCall } from 'lucide-react'
+import { ArrowLeft, Bot, Check, Clock, RotateCcw, Sparkles, PhoneCall } from 'lucide-react'
 import { QUESTIONS, recommend } from '../lib/recommend'
 import { courseDuration } from '../data/courses'
-import { waLink } from '../lib/whatsapp'
+import { waLink, enquiryWaMessage, openWhatsApp } from '../lib/whatsapp'
 import { createEnquiry } from '../lib/store'
 import { validateContact } from './EnquiryForm'
 import Icon, { WhatsAppIcon } from './Icon'
@@ -13,26 +13,26 @@ function CallbackForm({ result, answers }) {
   const [f, setF] = useState({ name: '', phone: '' })
   const [errors, setErrors] = useState({})
   const [state, setState] = useState('idle')
-  async function submit(e) {
+  const [waUrl, setWaUrl] = useState('')
+  function submit(e) {
     e.preventDefault()
     const v = validateContact(f)
     setErrors(v)
     if (Object.keys(v).length) return
-    setState('loading')
-    try {
-      await createEnquiry({
-        ...f,
-        course: result.course.slug,
-        source: 'Course Finder',
-        mode: answers.mode,
-        message: `Finder: ${answers.who} · ${answers.interest} · ${answers.level} · goal ${answers.goal} · ${answers.mode}`,
-      })
-      setState('done')
-    } catch {
-      setState('error')
-    }
+    const extra = `Course Finder: ${answers.who} · ${answers.interest} · ${answers.level} · goal ${answers.goal} · prefers ${answers.mode}`
+    const url = waLink(enquiryWaMessage({ ...f, courseName: result.course.name, extra, message: 'Please call me for a free counselling session.' }))
+    openWhatsApp(url)
+    setWaUrl(url)
+    setState('done')
+    createEnquiry({ ...f, course: result.course.slug, source: 'Course Finder', mode: answers.mode, message: extra }).catch(() => {})
   }
-  if (state === 'done') return <p className="flex items-center gap-2 rounded-xl bg-emerald-400/10 px-4 py-3 text-sm text-emerald-300"><Check className="h-4 w-4" /> Thanks! A counsellor will call you shortly.</p>
+  if (state === 'done')
+    return (
+      <p className="flex flex-wrap items-center gap-2 rounded-xl bg-emerald-400/10 px-4 py-3 text-sm text-emerald-300">
+        <Check className="h-4 w-4" /> WhatsApp has opened. Press Send there and a counsellor will call you.
+        <a href={waUrl} target="_blank" rel="noopener noreferrer" className="font-semibold text-gold underline">Open again</a>
+      </p>
+    )
   return (
     <form onSubmit={submit} noValidate className="rounded-xl border border-white/10 bg-white/5 p-4">
       <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-white"><PhoneCall className="h-4 w-4 text-gold" /> Get a free counselling call</p>
@@ -45,9 +45,8 @@ function CallbackForm({ result, answers }) {
           <input aria-label="Mobile number" className="input !bg-white/95" inputMode="tel" placeholder="Mobile number" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} />
           {errors.phone && <p className="mt-1 text-xs text-red-300">{errors.phone}</p>}
         </div>
-        <button className="btn-gold" disabled={state === 'loading'}>{state === 'loading' ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Request Call'}</button>
+        <button className="btn-gold">Request Call</button>
       </div>
-      {state === 'error' && <p className="mt-2 text-xs text-red-300">Something went wrong — please use WhatsApp instead.</p>}
     </form>
   )
 }

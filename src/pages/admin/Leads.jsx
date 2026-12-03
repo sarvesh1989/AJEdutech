@@ -20,7 +20,7 @@ function exportCsv(rows) {
   a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8' }))
   a.download = `aj-edutech-leads-${new Date().toISOString().slice(0, 10)}.csv`
   a.click()
-  URL.revokeObjectURL(a.href)
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000)
 }
 
 function LeadDrawer({ lead, onClose, onSave }) {
@@ -96,7 +96,10 @@ export default function Leads() {
   }, [leads, q, status, course, source, asc])
 
   const save = async (id, patch) => { await updateEnquiry(id, patch); await load() }
-  const quickStatus = async (id, s) => { await updateEnquiry(id, { status: s }); load() }
+  const quickStatus = async (id, s) => {
+    try { await updateEnquiry(id, { status: s }) } catch (e) { alert(`Could not update status: ${e.message}`) }
+    load()
+  }
 
   if (err) return <p className="rounded-xl bg-red-50 p-4 text-red-700">{err}</p>
   if (!leads) return <Loader2 className="mx-auto mt-20 h-8 w-8 animate-spin text-royal" />

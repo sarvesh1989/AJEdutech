@@ -147,7 +147,7 @@ export default function CourseDetail() {
 
             <div>
               <Reveal><h2 className="mb-5 font-display text-2xl font-extrabold text-navy">Frequently asked questions</h2></Reveal>
-              <FAQ items={c.faqs} />
+              <FAQ key={c.slug} items={c.faqs} />
             </div>
           </div>
 
@@ -159,7 +159,7 @@ export default function CourseDetail() {
                 <p className="font-display text-lg font-bold text-white">{c.short}</p>
               </div>
               <div className="p-6">
-                <EnquiryForm defaultCourse={c.slug} source="Course Page" compact />
+                <EnquiryForm key={c.slug} defaultCourse={c.slug} source="Course Page" compact />
                 <div className="my-4 flex items-center gap-3 text-xs text-slate-400"><span className="h-px flex-1 bg-slate-200" /> or <span className="h-px flex-1 bg-slate-200" /></div>
                 <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-wa w-full"><WhatsAppIcon /> Ask on WhatsApp</a>
               </div>

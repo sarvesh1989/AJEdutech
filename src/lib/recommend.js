@@ -21,20 +21,20 @@ const W = {
     'School Student': { 'programming-development': 2, 'web-designing': 2, 'laptop-repair': 1 },
     'College Student': { 'artificial-intelligence': 2, 'programming-development': 2 },
     Graduate: { 'artificial-intelligence': 2, 'digital-marketing': 1 },
-    'Working Professional': { 'artificial-intelligence': 2, 'digital-marketing': 1 },
+    'Working Professional': { 'artificial-intelligence': 2, 'digital-marketing': 1, 'laptop-repair': 1 },
     'Business Owner': { 'digital-marketing': 3, 'social-media-marketing': 3 },
   },
   level: {
     Beginner: { 'web-designing': 1, 'social-media-marketing': 1, 'laptop-repair': 1, 'programming-development': 1 },
     'Basic Knowledge': { 'artificial-intelligence': 1, 'digital-marketing': 1 },
-    Intermediate: { 'artificial-intelligence': 2, 'programming-development': 1 },
+    Intermediate: { 'artificial-intelligence': 2, 'programming-development': 1, 'laptop-repair': 1 },
   },
   goal: {
-    Job: { 'artificial-intelligence': 2, 'programming-development': 2, 'digital-marketing': 1 },
+    Job: { 'artificial-intelligence': 2, 'programming-development': 2, 'digital-marketing': 1, 'laptop-repair': 1 },
     Freelancing: { 'web-designing': 3, 'social-media-marketing': 2, 'digital-marketing': 2 },
     Business: { 'digital-marketing': 3, 'social-media-marketing': 2, 'laptop-repair': 2 },
     'Skill Development': { 'artificial-intelligence': 1, 'programming-development': 1 },
-    'Career Change': { 'artificial-intelligence': 2, 'digital-marketing': 1, 'web-designing': 1 },
+    'Career Change': { 'artificial-intelligence': 2, 'digital-marketing': 1, 'web-designing': 1, 'laptop-repair': 1 },
   },
 }
 

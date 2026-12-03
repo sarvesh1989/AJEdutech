@@ -2,6 +2,7 @@ import { Eye, Target, HeartHandshake, Lightbulb, Hammer, Users } from 'lucide-re
 import PageHero from '../components/PageHero'
 import Reveal from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
+import ChairmanMessage from '../components/ChairmanMessage'
 import { AdmissionCTA } from './Home'
 import { SITE } from '../data/site'
 import { useSeo } from '../lib/seo'
@@ -16,7 +17,7 @@ export default function About() {
   ]
   return (
     <>
-      <PageHero eyebrow="About AJ Edutech" title="Learn Today • Build Skills • Create Tomorrow" text={`${SITE.name} is a technology training institute helping students and professionals build practical skills in AI, programming, web, digital marketing and hardware.`} />
+      <PageHero eyebrow="About AJ Edutech" title="Learn Today • Build Skills • Create Tomorrow" text={`${SITE.name} is a technology training institute helping students and professionals build practical skills in AI, programming, web, digital marketing and chip-level laptop repair.`} />
       <section className="bg-white py-24">
         <div className="container-x grid gap-6 md:grid-cols-2">
           <Reveal className="card p-8">
@@ -31,7 +32,8 @@ export default function About() {
           </Reveal>
         </div>
       </section>
-      <section className="bg-mist py-24">
+      <ChairmanMessage className="bg-mist py-24" />
+      <section className="bg-white py-24">
         <div className="container-x">
           <SectionHeading eyebrow="What we believe" title="How we teach" />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

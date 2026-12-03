@@ -1,17 +1,17 @@
 import { useState } from 'react'
-import { CheckCircle2, Loader2, Send } from 'lucide-react'
+import { CheckCircle2, Send } from 'lucide-react'
 import { COURSES, getCourse } from '../data/courses'
 import { createEnquiry } from '../lib/store'
-import { waLink, courseWaMessage, GENERAL_WA } from '../lib/whatsapp'
+import { PHONE_RE, normalizePhone } from '../lib/phone'
+import { waLink, courseWaMessage, GENERAL_WA, enquiryWaMessage, openWhatsApp } from '../lib/whatsapp'
 import { WhatsAppIcon } from './Icon'
 
-export const PHONE_RE = /^[+]?[\d\s-]{10,15}$/
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export function validateContact(f) {
   const e = {}
   if (!f.name || f.name.trim().length < 2) e.name = 'Please enter your full name'
-  if (!PHONE_RE.test(f.phone || '')) e.phone = 'Enter a valid 10-digit mobile number'
+  if (!PHONE_RE.test(normalizePhone(f.phone))) e.phone = 'Enter a valid 10-digit mobile number'
   if (f.email && !EMAIL_RE.test(f.email)) e.email = 'Enter a valid email address'
   return e
 }
@@ -26,15 +26,15 @@ export function Field({ label, error, id, children, optional }) {
   )
 }
 
-export function SuccessPanel({ title, text, courseSlug }) {
+export function SuccessPanel({ title, text, courseSlug, waMessage }) {
   const c = getCourse(courseSlug)
   return (
     <div className="py-6 text-center">
       <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-emerald-50"><CheckCircle2 className="h-9 w-9 text-emerald-500" /></div>
       <h3 className="mt-4 font-display text-2xl font-bold text-navy">{title}</h3>
       <p className="mx-auto mt-2 max-w-sm text-slate-soft">{text}</p>
-      <a href={waLink(c ? courseWaMessage(c.name) : GENERAL_WA)} target="_blank" rel="noopener noreferrer" className="btn-wa mt-6">
-        <WhatsAppIcon /> Continue on WhatsApp
+      <a href={waLink(waMessage || (c ? courseWaMessage(c.name) : GENERAL_WA))} target="_blank" rel="noopener noreferrer" className="btn-wa mt-6">
+        <WhatsAppIcon /> {waMessage ? 'Open WhatsApp again' : 'Continue on WhatsApp'}
       </a>
     </div>
   )
@@ -44,28 +44,26 @@ export default function EnquiryForm({ defaultCourse = '', source = 'Website', co
   const [f, setF] = useState({ name: '', phone: '', email: '', course: defaultCourse, message: '' })
   const [errors, setErrors] = useState({})
   const [state, setState] = useState('idle')
-  const [err, setErr] = useState('')
+  const [waMessage, setWaMessage] = useState('')
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
 
-  async function submit(e) {
+  function submit(e) {
     e.preventDefault()
     const v = validateContact(f)
     if (!f.course) v.course = 'Please choose a course'
     setErrors(v)
     if (Object.keys(v).length) return
-    setState('loading')
-    setErr('')
-    try {
-      await createEnquiry({ ...f, source })
-      setState('done')
-    } catch (ex) {
-      setErr(ex.message)
-      setState('idle')
-    }
+    // Send the enquiry to the institute's WhatsApp with all details filled in.
+    const msg = enquiryWaMessage({ ...f, courseName: getCourse(f.course)?.name })
+    openWhatsApp(waLink(msg))
+    setWaMessage(msg)
+    setState('done')
+    // Also keep a copy (Supabase if configured, otherwise this browser) — never blocks the visitor.
+    createEnquiry({ ...f, source }).catch(() => {})
   }
 
   if (state === 'done')
-    return <SuccessPanel title="Thank you! Enquiry received." text="Our counsellor will contact you shortly with course details, fees and batch timings." courseSlug={f.course} />
+    return <SuccessPanel title="Almost done!" text="WhatsApp has opened with your enquiry. Please press Send there and our counsellor will reply with course details, fees and batch timings." courseSlug={f.course} waMessage={waMessage} />
 
   return (
     <form onSubmit={submit} noValidate className="space-y-4">
@@ -89,12 +87,11 @@ export default function EnquiryForm({ defaultCourse = '', source = 'Website', co
       <Field label="Message" id="eq-msg" optional>
         <textarea id="eq-msg" rows={compact ? 2 : 3} className="input resize-none" value={f.message} onChange={set('message')} placeholder="Any questions about the course?" />
       </Field>
-      {err && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">{err}</p>}
-      <button className="btn-gold w-full !py-3.5" disabled={state === 'loading'}>
-        {state === 'loading' ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+      <button className="btn-gold w-full !py-3.5">
+        <Send className="h-4 w-4" />
         Send Enquiry
       </button>
-      <p className="text-center text-xs text-slate-400">We only use your details to contact you about courses.</p>
+      <p className="text-center text-xs text-slate-400">Your enquiry opens in WhatsApp. We only use your details to contact you about courses.</p>
     </form>
   )
 }
