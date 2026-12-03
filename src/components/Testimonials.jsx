@@ -3,7 +3,7 @@ import Reveal from './Reveal'
 import SectionHeading from './SectionHeading'
 import { WhatsAppIcon } from './Icon'
 import { getCourse } from '../data/courses'
-import { TESTIMONIALS } from '../data/testimonials'
+import { SAMPLE_TESTIMONIALS, TESTIMONIALS } from '../data/testimonials'
 import { waLink } from '../lib/whatsapp'
 
 // Pre-filled WhatsApp message a past/current student fills in and sends with their photo.
@@ -63,16 +63,29 @@ function ShareInvite() {
 }
 
 export default function Testimonials() {
-  const has = TESTIMONIALS.length > 0
+  // Real testimonials always win. Samples appear only in the local dev server, never on the live site.
+  const sample = !TESTIMONIALS.length && SAMPLE_TESTIMONIALS.length > 0
+  const items = TESTIMONIALS.length ? TESTIMONIALS : SAMPLE_TESTIMONIALS
+  const has = items.length > 0
   return (
     <section className="bg-white py-24">
       <div className="container-x">
-        <SectionHeading eyebrow="Student Stories" title={has ? 'What our students say' : 'Your story could be here'} />
+        <SectionHeading
+          eyebrow="Student Testimonials"
+          title={has ? 'What our students say' : 'Student testimonials are coming soon'}
+          text={has ? undefined : 'We only show real reviews from real AJ Edutech students. Studied with us? Be the first to share yours.'}
+        />
+        {sample && (
+          <p className="mx-auto -mt-6 mb-8 max-w-2xl rounded-xl bg-amber-50 px-4 py-2.5 text-center text-sm text-amber-900">
+            <b>Preview only:</b> these are sample cards for design. They are hidden on the live site until real student testimonials are added.
+          </p>
+        )}
         {has ? (
           <>
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {TESTIMONIALS.map((t, i) => (
-                <Reveal key={t.name + i} delay={i * 0.06} className="card flex flex-col p-7">
+              {items.map((t, i) => (
+                <Reveal key={t.name + i} delay={(i % 3) * 0.06} className="card relative flex flex-col p-7">
+                  {sample && <span className="absolute right-4 top-4 rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">Sample</span>}
                   <Quote className="h-9 w-9 text-gold" />
                   {t.rating > 0 && (
                     <div className="mt-4 flex gap-0.5" aria-label={`${t.rating} out of 5 stars`}>
