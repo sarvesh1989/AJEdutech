@@ -1,6 +1,6 @@
 # AJ Edutech — Website & Admission System
 
-Premium EdTech website + lead management for **AJ EDUTECH PVT. LTD.**
+Premium EdTech website + lead management for **AJ EDUTECH PRIVATE LIMITED**
 Stack: React 19 + Vite, React Router, Tailwind CSS v4, Framer Motion, Lucide, Supabase.
 
 ## Run locally

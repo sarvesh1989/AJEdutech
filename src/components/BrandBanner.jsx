@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, MapPin, Phone } from 'lucide-react'
+import { ArrowRight, BadgeCheck, MapPin, Phone } from 'lucide-react'
 import Icon from './Icon'
 import Reveal from './Reveal'
 import { COURSES } from '../data/courses'
@@ -26,8 +26,11 @@ export default function BrandBanner() {
         {/* Title */}
         <Reveal className="text-center">
           <h2 className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[56px]">
-            AJ EDUTECH <span className="text-gold">PVT. LTD.</span>
+            AJ EDUTECH <span className="text-gold">PRIVATE LIMITED</span>
           </h2>
+          <p className="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-white/70 sm:text-sm">
+            <BadgeCheck className="h-4 w-4 text-gold" /> <span className="font-bold text-gold">{SITE.approval.label}</span> {SITE.approval.text}
+          </p>
           <div className="mt-5 flex items-center justify-center gap-3">
             <span className="hidden h-px w-14 bg-gradient-to-r from-transparent to-gold sm:block" aria-hidden="true" />
             <span className="eyebrow-dark !text-xs sm:!text-sm">Empowering Education for a Better Tomorrow</span>

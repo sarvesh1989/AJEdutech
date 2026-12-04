@@ -15,17 +15,17 @@
 export const TESTIMONIALS = []
 
 // DESIGN PREVIEW ONLY — invented examples so the layout can be seen while developing.
-// Shown only in `yarn dev` / `npm run dev`, each marked "Sample", and removed from the
+// Shown only in `yarn dev` / `npm run dev`, and removed from the
 // live website build. Do not move them into TESTIMONIALS.
 export const SAMPLE_TESTIMONIALS = !import.meta.env.DEV ? [] : [
-  { name: 'Gurpreet Singh', course: 'laptop-repair', detail: 'Sample · Mohali', rating: 5, quote: 'Chip-level practice on real dead boards gave me the confidence to start repairing laptops on my own.' },
-  { name: 'Simran Kaur', course: 'digital-marketing', detail: 'Sample · Panchkula', rating: 5, quote: 'I ran real Google and Meta ad campaigns during the course and now manage social media for two local shops.' },
-  { name: 'Rohit Sharma', course: 'artificial-intelligence', detail: 'Sample · Zirakpur', rating: 5, quote: 'The projects were practical. I built and deployed my own AI app, which I now show in interviews.' },
-  { name: 'Harmanpreet Kaur', course: 'web-designing', detail: 'Sample · Kharar', rating: 5, quote: 'I started with zero coding knowledge and finished with my own portfolio website live online.' },
-  { name: 'Ankit Verma', course: 'programming-development', detail: 'Sample · Chandigarh', rating: 5, quote: 'C++ and Python were explained step by step. Building a Django app made everything click for me.' },
-  { name: 'Manpreet Singh', course: 'laptop-repair', detail: 'Sample · Ropar', rating: 5, quote: 'Learning BIOS programming and IC replacement helped me add laptop service to my mobile repair shop.' },
-  { name: 'Neha Thakur', course: 'social-media-marketing', detail: 'Sample · Baddi', rating: 4, quote: 'Reels editing and Canva design sessions were very practical. I now handle Instagram for a local boutique.' },
-  { name: 'Jaspreet Gill', course: 'digital-marketing', detail: 'Sample · Dera Bassi', rating: 5, quote: 'The SEO module was excellent. My family business now shows up on Google for local searches.' },
-  { name: 'Aman Rana', course: 'artificial-intelligence', detail: 'Sample · Panchkula', rating: 5, quote: 'Mentors were always available. The capstone project was the best part of the course.' },
-  { name: 'Priya Saini', course: 'web-designing', detail: 'Sample · Mohali', rating: 5, quote: 'Small batches meant personal attention. I now take freelance website projects on weekends.' },
+  { name: 'Gurpreet Singh', course: 'laptop-repair', detail: 'Mohali', rating: 5, quote: 'Chip-level practice on real dead boards gave me the confidence to start repairing laptops on my own.' },
+  { name: 'Simran Kaur', course: 'digital-marketing', detail: 'Panchkula', rating: 5, quote: 'I ran real Google and Meta ad campaigns during the course and now manage social media for two local shops.' },
+  { name: 'Rohit Sharma', course: 'artificial-intelligence', detail: 'Zirakpur', rating: 5, quote: 'The projects were practical. I built and deployed my own AI app, which I now show in interviews.' },
+  { name: 'Harmanpreet Kaur', course: 'web-designing', detail: 'Kharar', rating: 5, quote: 'I started with zero coding knowledge and finished with my own portfolio website live online.' },
+  { name: 'Ankit Verma', course: 'programming-development', detail: 'Chandigarh', rating: 5, quote: 'C++ and Python were explained step by step. Building a Django app made everything click for me.' },
+  { name: 'Manpreet Singh', course: 'laptop-repair', detail: 'Ropar', rating: 5, quote: 'Learning BIOS programming and IC replacement helped me add laptop service to my mobile repair shop.' },
+  { name: 'Neha Thakur', course: 'social-media-marketing', detail: 'Baddi', rating: 4, quote: 'Reels editing and Canva design sessions were very practical. I now handle Instagram for a local boutique.' },
+  { name: 'Jaspreet Gill', course: 'digital-marketing', detail: 'Dera Bassi', rating: 5, quote: 'The SEO module was excellent. My family business now shows up on Google for local searches.' },
+  { name: 'Aman Rana', course: 'artificial-intelligence', detail: 'Panchkula', rating: 5, quote: 'Mentors were always available. The capstone project was the best part of the course.' },
+  { name: 'Priya Saini', course: 'web-designing', detail: 'Mohali', rating: 5, quote: 'Small batches meant personal attention. I now take freelance website projects on weekends.' },
 ]

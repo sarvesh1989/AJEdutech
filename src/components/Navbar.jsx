@@ -8,8 +8,8 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const { pathname } = useLocation()
-  const darkTop = pathname === '/' || pathname.startsWith('/courses/') || pathname === '/course-finder'
-  const solid = scrolled || !darkTop || open
+  // Header is always white so the logo (on its navy badge) stands out on every page.
+  const solid = true
 
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24)
@@ -20,17 +20,17 @@ export default function Navbar() {
   useEffect(() => { setOpen(false) }, [pathname])
 
   const link = ({ isActive }) =>
-    `rounded-lg px-3 py-2 text-sm font-medium transition ${
+    `whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium transition ${
       solid
         ? isActive ? 'text-royal' : 'text-ink/75 hover:text-royal'
         : isActive ? 'text-gold' : 'text-white/80 hover:text-white'
     }`
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${solid ? 'border-b border-slate-200/70 bg-white/85 backdrop-blur-xl' : 'bg-transparent'}`}>
+    <header className={`fixed inset-x-0 top-0 z-40 border-b border-slate-200/70 bg-white transition-shadow duration-300 ${scrolled ? 'shadow-[0_8px_24px_-12px_rgba(7,26,61,0.25)]' : ''}`}>
       <nav className="container-x flex h-[72px] items-center justify-between gap-4" aria-label="Main">
         <Logo dark={!solid} />
-        <div className="hidden items-center gap-1 xl:flex">
+        <div className="hidden items-center gap-0.5 xl:flex">
           {NAV.map((n) => (
             <NavLink key={n.to} to={n.to} end={n.to === '/' || n.to === '/courses'} className={link}>
               {n.label}
@@ -38,8 +38,9 @@ export default function Navbar() {
           ))}
         </div>
         <div className="ml-auto hidden items-center gap-2 lg:flex xl:ml-0">
-          <Link to="/courses" className={solid ? 'btn-outline !py-2.5' : 'btn-ghost !py-2.5'}>Explore Courses</Link>
-          <Link to="/contact" className="btn-gold !py-2.5">Contact Us <ArrowRight className="h-4 w-4" /></Link>
+          {/* Hidden on mid-size screens (the "Courses" menu link covers it) so the menu fits on one line */}
+          <Link to="/courses" className={`whitespace-nowrap xl:hidden 2xl:inline-flex ${solid ? 'btn-outline !py-2.5' : 'btn-ghost !py-2.5'}`}>Explore Courses</Link>
+          <Link to="/contact" className="btn-gold whitespace-nowrap !py-2.5">Contact Us <ArrowRight className="h-4 w-4" /></Link>
         </div>
         <button
           className={`rounded-lg p-2 xl:hidden ${solid ? 'text-navy' : 'text-white'}`}

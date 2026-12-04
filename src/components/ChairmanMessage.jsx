@@ -9,7 +9,7 @@ export default function ChairmanMessage({ className = 'bg-white py-24' }) {
           <div className="absolute -bottom-4 -right-4 h-full w-full rounded-3xl bg-gold" aria-hidden="true" />
           <img
             src="/chairman.jpg"
-            alt="Dr. Amarjeet Singh Randhawa, Chairman of AJ Edutech Pvt. Ltd."
+            alt="Dr. Amarjeet Singh Randhawa, Chairman of AJ Edutech Private Limited"
             width="900"
             height="900"
             loading="lazy"
@@ -17,7 +17,7 @@ export default function ChairmanMessage({ className = 'bg-white py-24' }) {
           />
           <div className="absolute -bottom-8 left-6 rounded-2xl bg-navy px-5 py-3 text-white shadow-lg">
             <p className="font-display text-sm font-bold">Dr. Amarjeet Singh Randhawa</p>
-            <p className="text-xs text-gold">Chairman, AJ Edutech Pvt. Ltd.</p>
+            <p className="text-xs text-gold">Chairman, AJ Edutech Private Limited</p>
           </div>
         </Reveal>
 
@@ -50,7 +50,7 @@ export default function ChairmanMessage({ className = 'bg-white py-24' }) {
           <div className="mt-7">
             <p className="italic text-slate-soft">With Best Wishes,</p>
             <p className="mt-1 font-display text-lg font-bold text-navy">Dr. Amarjeet Singh Randhawa</p>
-            <p className="text-sm text-slate-soft">Chairman, AJ EDUTECH PVT. LTD.</p>
+            <p className="text-sm text-slate-soft">Chairman, AJ EDUTECH PRIVATE LIMITED</p>
           </div>
         </Reveal>
       </div>

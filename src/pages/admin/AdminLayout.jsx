@@ -26,7 +26,7 @@ function Login({ onDone }) {
   return (
     <div className="bg-hero grid min-h-screen place-items-center px-5">
       <div className="w-full max-w-md">
-        <div className="mb-8 flex justify-center"><Logo variant="full" dark className="h-32" /></div>
+        <div className="mb-8 flex justify-center"><Logo variant="full" dark /></div>
         <form onSubmit={submit} className="card space-y-4 p-8">
           <h1 className="font-display text-2xl font-bold text-navy">Admin sign in</h1>
           {isDemoMode ? (
@@ -75,7 +75,7 @@ export default function AdminLayout() {
   return (
     <div className="min-h-screen bg-mist lg:pl-64">
       <aside className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-navy p-5 transition-transform lg:translate-x-0 ${open ? 'translate-x-0' : '-translate-x-full'}`}>
-        <div className="flex items-center justify-between"><Logo dark /><button className="text-white lg:hidden" onClick={() => setOpen(false)} aria-label="Close menu"><X /></button></div>
+        <div className="flex items-center justify-between gap-2"><Logo dark small /><button className="text-white lg:hidden" onClick={() => setOpen(false)} aria-label="Close menu"><X /></button></div>
         <p className="mt-8 px-3 text-[11px] font-semibold uppercase tracking-widest text-white/40">Admission Office</p>
         <nav className="mt-3 flex-1 space-y-1">
           {LINKS.map((l) => (

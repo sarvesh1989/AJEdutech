@@ -1,6 +1,9 @@
 // Central site settings. Replace placeholder values with real details before going live.
 export const SITE = {
-  name: 'AJ EDUTECH PVT. LTD.',
+  name: 'AJ EDUTECH PRIVATE LIMITED',
+  // Shown in the logo (footer / admin login) and the Home page banner.
+  approval: { label: 'Approved by:', text: 'Ministry of Corporate Affairs, India.' },
+  cin: '', // TODO: add Corporate Identification Number (CIN) from the incorporation certificate
   shortName: 'AJ Edutech',
   tagline: 'Learn Today • Build Skills • Create Tomorrow',
   url: 'https://ajedutech.in', // TODO: real domain

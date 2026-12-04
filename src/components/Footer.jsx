@@ -10,7 +10,8 @@ export default function Footer() {
       <div className="grid-lines pointer-events-none absolute inset-0 opacity-50" />
       <div className="container-x relative grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <Logo variant="full" dark className="h-28 sm:h-32" />
+          <Logo variant="full" dark />
+          {SITE.cin && <p className="mt-3 text-xs text-gold/90">CIN: {SITE.cin}</p>}
           <p className="mt-5 max-w-xs text-sm text-white/60">Practical, project-based training in AI, programming, web, digital marketing and chip-level laptop repair.</p>
         </div>
         <div>
@@ -40,7 +41,7 @@ export default function Footer() {
       </div>
       <div className="relative border-t border-white/10">
         <div className="container-x flex flex-col items-center justify-between gap-2 py-6 text-xs text-white/45 sm:flex-row">
-          <p>© {new Date().getFullYear()} {SITE.name} All rights reserved.</p>
+          <p>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
           <p>Learn Today • Build Skills • Create Tomorrow</p>
         </div>
       </div>
