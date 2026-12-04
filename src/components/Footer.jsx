@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import Logo from './Logo'
+import { SocialIconLinks } from './Icon'
 import { SITE } from '../data/site'
 import { COURSES } from '../data/courses'
 
@@ -13,6 +14,9 @@ export default function Footer() {
           <Logo variant="full" dark />
           {SITE.cin && <p className="mt-3 text-xs text-gold/90">CIN: {SITE.cin}</p>}
           <p className="mt-5 max-w-xs text-sm text-white/60">Practical, project-based training in AI, programming, web, digital marketing and chip-level laptop repair.</p>
+          <p className="mt-3 max-w-xs text-sm italic text-gold/90">{SITE.mission}</p>
+          <h3 className="mb-3 mt-6 text-sm font-semibold uppercase tracking-widest text-gold">Follow us</h3>
+          <SocialIconLinks />
         </div>
         <div>
           <h3 className="mb-4 text-sm font-semibold uppercase tracking-widest text-gold">Courses</h3>

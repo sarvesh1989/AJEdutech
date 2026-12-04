@@ -4,6 +4,7 @@ import Reveal from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
 import ChairmanMessage from '../components/ChairmanMessage'
 import { AdmissionCTA } from './Home'
+import SocialConnect from '../components/SocialConnect'
 import { SITE } from '../data/site'
 import { useSeo } from '../lib/seo'
 
@@ -48,6 +49,7 @@ export default function About() {
         </div>
       </section>
       <div className="pt-24"><AdmissionCTA /></div>
+      <SocialConnect />
     </>
   )
 }

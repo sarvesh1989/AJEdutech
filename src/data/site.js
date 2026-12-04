@@ -16,6 +16,12 @@ export const SITE = {
   address: 'SCO 90, First Floor, Sector 40-C, Chandigarh, India',
   mapQuery: 'SCO 90, Sector 40-C, Chandigarh',
   hours: 'Mon – Sat · 10:00 AM – 6:00 PM',
+  mission: 'Empowering Education for a Better Tomorrow.',
+  socials: [
+    { name: 'Instagram', handle: '@admin.ajedutech', cta: 'Follow', blurb: 'Reels, student work, batch updates and behind-the-scenes from class.', url: 'https://www.instagram.com/admin.ajedutech/' },
+    { name: 'Facebook', handle: 'AJ Edutech', cta: 'Like page', blurb: 'Admissions news, events, workshops and announcements.', url: 'https://www.facebook.com/profile.php?id=61597032066849' },
+    { name: 'LinkedIn', handle: 'AJ Edutech AI Institute', cta: 'Connect', blurb: 'Tech insights, placements and career opportunities.', url: 'https://www.linkedin.com/in/aj-edutech-ai-institute-a38046454/' },
+  ],
 }
 
 export const NAV = [

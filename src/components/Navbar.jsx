@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Menu, X, ArrowRight } from 'lucide-react'
 import Logo from './Logo'
+import { SocialIconLinks } from './Icon'
 import { NAV } from '../data/site'
 
 export default function Navbar() {
@@ -62,6 +63,10 @@ export default function Navbar() {
             <div className="mt-3 grid grid-cols-2 gap-2">
               <Link to="/courses" className="btn-outline">Explore Courses</Link>
               <Link to="/contact" className="btn-gold">Contact Us</Link>
+            </div>
+            <div className="mt-4 flex items-center justify-between border-t border-slate-200 pt-4">
+              <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">Follow us</span>
+              <SocialIconLinks base="bg-mist text-navy" />
             </div>
           </div>
         </div>

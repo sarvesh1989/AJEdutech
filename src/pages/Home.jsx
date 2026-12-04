@@ -15,6 +15,7 @@ import CourseFinder from '../components/CourseFinder'
 import ContactBlock from '../components/ContactBlock'
 import Testimonials from '../components/Testimonials'
 import Outcomes from '../components/Outcomes'
+import SocialConnect from '../components/SocialConnect'
 import { WhatsAppIcon } from '../components/Icon'
 import { COURSES, getCourse } from '../data/courses'
 import { waLink, GENERAL_WA } from '../lib/whatsapp'
@@ -286,6 +287,7 @@ export default function Home() {
       <Outcomes />
       <Testimonials />
       <AdmissionCTA />
+      <SocialConnect />
       <Contact />
     </>
   )
