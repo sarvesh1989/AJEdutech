@@ -3,6 +3,7 @@ import { Compass } from 'lucide-react'
 import PageHero from '../components/PageHero'
 import CourseCard from '../components/CourseCard'
 import Reveal from '../components/Reveal'
+import DurationOptions from '../components/DurationOptions'
 import { COURSES } from '../data/courses'
 import { AdmissionCTA } from './Home'
 import { useSeo } from '../lib/seo'
@@ -19,7 +20,8 @@ export default function Courses() {
           {COURSES.map((c, i) => <Reveal key={c.slug} delay={i * 0.05}><CourseCard course={c} /></Reveal>)}
         </div>
       </section>
-      <div className="pt-24"><AdmissionCTA /></div>
+      <DurationOptions />
+      <AdmissionCTA />
     </>
   )
 }

@@ -16,6 +16,7 @@ import ContactBlock from '../components/ContactBlock'
 import Testimonials from '../components/Testimonials'
 import Outcomes from '../components/Outcomes'
 import SocialConnect from '../components/SocialConnect'
+import DurationOptions from '../components/DurationOptions'
 import { WhatsAppIcon } from '../components/Icon'
 import { COURSES, getCourse } from '../data/courses'
 import { waLink, GENERAL_WA } from '../lib/whatsapp'
@@ -32,27 +33,27 @@ function Hero() {
         <div>
           <motion.span {...fade(0)} className="eyebrow-dark !text-sm !normal-case !tracking-normal">
             <Sparkles className="h-3.5 w-3.5" />
-            <span lang="hi" className="font-hindi">सीखो आज</span> •
-            <span lang="pa" className="font-punjabi">ਸਿੱਖੋ ਅੱਜ</span> •
+            <span>Seekho Aaj</span> •
+            <span>Sikho Ajj</span> •
             <span>Learn Today</span>
           </motion.span>
 
-          {/* Main hook (Hindi) */}
-          <motion.h1 {...fade(0.08)} lang="hi" className="font-hindi mt-6 text-[42px] font-bold leading-[1.15] text-white sm:text-6xl xl:text-[66px]">
-            कहाँ भटक रहे हो?
+          {/* Main hook (Hinglish) */}
+          <motion.h1 {...fade(0.08)} className="mt-6 text-[40px] font-extrabold leading-[1.1] text-white sm:text-[52px] lg:text-[42px] xl:text-[54px] 2xl:text-[58px]">
+            Kahan Bhatak Rahe Ho?
             <span className="relative mt-1 block w-fit sm:whitespace-nowrap">
-              <span className="bg-gradient-to-r from-gold via-[#FFE680] to-gold bg-clip-text text-transparent">AJ EDUTECH आओ!</span>
+              <span className="bg-gradient-to-r from-gold via-[#FFE680] to-gold bg-clip-text text-transparent">AJ EDUTECH Aao!</span>
               <span className="absolute -bottom-1 left-0 h-1.5 w-full rounded-full bg-gradient-to-r from-gold via-gold/60 to-transparent" aria-hidden="true" />
             </span>
           </motion.h1>
 
-          {/* Hindi + Punjabi taglines */}
+          {/* Hinglish taglines */}
           <motion.div {...fade(0.14)} className="mt-7 max-w-xl space-y-1.5">
-            <p lang="hi" className="font-hindi text-2xl font-bold leading-snug text-white sm:text-[28px]">
-              हुनर सीखो, <span className="text-gold">भविष्य बनाओ!</span>
+            <p className="font-display text-2xl font-bold leading-snug text-white sm:text-[28px]">
+              Hunar Seekho, <span className="text-gold">Bhavishya Banao!</span>
             </p>
-            <p lang="pa" className="font-punjabi text-xl font-bold leading-snug text-white/90 sm:text-2xl">
-              ਸਹੀ ਹੁਨਰ, ਪੱਕਾ ਭਵਿੱਖ — <span className="text-gold">AJ EDUTECH</span> ਦੇ ਨਾਲ!
+            <p className="font-display text-xl font-bold leading-snug text-white/90 sm:text-2xl">
+              Sahi Hunar, Pakka Bhavishya — <span className="whitespace-nowrap"><span className="text-gold">AJ EDUTECH</span> De Naal!</span>
             </p>
           </motion.div>
 
@@ -65,7 +66,7 @@ function Hero() {
             <Link to="/courses" className="btn-gold !px-6 !py-3.5 text-base">Explore Courses <ArrowRight className="h-4 w-4" /></Link>
           </motion.div>
           <motion.ul {...fade(0.32)} className="mt-10 grid max-w-lg grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm text-white/70">
-            {['Hands-on, project-based learning', 'Classroom, online & weekend batches', 'Mentor guidance throughout', 'Course completion certificate'].map((t) => (
+            {['Hands-on, project-based learning', 'Online & offline classes, weekend batches', 'Mentor guidance throughout', 'Course completion certificate'].map((t) => (
               <li key={t} className="flex items-center gap-2"><Check className="h-4 w-4 shrink-0 text-gold" /> {t}</li>
             ))}
           </motion.ul>
@@ -246,9 +247,9 @@ export function AdmissionCTA() {
             <div className="absolute -bottom-24 left-1/2 h-64 w-[600px] -translate-x-1/2 rounded-full bg-gold/20 blur-3xl" />
             <div className="relative">
               <span className="eyebrow-dark">Admissions Open</span>
-              <p className="font-hindi mx-auto mt-5 max-w-2xl text-2xl font-bold text-gold sm:text-3xl">भटकना छोड़ो, हुनर से जुड़ो!</p>
+              <p className="font-display mx-auto mt-5 max-w-2xl text-2xl font-bold text-gold sm:text-3xl">Bhatakna Chhodo, Hunar Se Judo!</p>
               <h2 className="mx-auto mt-3 max-w-2xl text-3xl font-extrabold text-white sm:text-5xl">Your Future Starts with the <span className="text-gold">Right Skills.</span></h2>
-              <p className="font-hindi mx-auto mt-4 max-w-xl text-lg text-white/75">आज कौशल सीखने का समय है, कल नौकरी पाने का अवसर! AJ Edutech से जुड़िए और अपने भविष्य को नई दिशा दीजिए।</p>
+              <p className="mx-auto mt-4 max-w-xl text-lg text-white/75">Aapka sapna, hamari training — aur success ki taraf aapka pehla kadam! Aaj ki practical training, kal ke behtar career ke liye.</p>
               <div className="mt-9 flex flex-wrap justify-center gap-3">
                 <Link to="/contact" className="btn-ghost !px-6 !py-3.5"><PhoneCall className="h-4 w-4" /> Talk to Counsellor</Link>
                 <a href={waLink(GENERAL_WA)} target="_blank" rel="noopener noreferrer" className="btn-wa !px-6 !py-3.5"><WhatsAppIcon /> WhatsApp Enquiry</a>
@@ -279,6 +280,7 @@ export default function Home() {
       <Hero />
       <BrandBanner />
       <Courses />
+      <DurationOptions />
       <FeaturedAI />
       <Why />
       <Projects />

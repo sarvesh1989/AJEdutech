@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { ArrowRight, BadgeCheck, Briefcase, Check, Clock, Gauge, Hammer, MonitorPlay, Users, Wrench } from 'lucide-react'
-import { COURSES, courseDuration, getCourse } from '../data/courses'
+import { ArrowRight, BadgeCheck, Briefcase, Check, Clock, Gauge, Hammer, IndianRupee, MonitorPlay, Users, Wrench } from 'lucide-react'
+import { COURSES, LENGTH_LABEL, courseDuration, feeFrom, formatINR, getCourse } from '../data/courses'
 import { SITE } from '../data/site'
 import Reveal from '../components/Reveal'
 import FAQ from '../components/FAQ'
@@ -35,6 +35,7 @@ export default function CourseDetail() {
           name: c.name,
           description: c.description,
           provider: { '@type': 'Organization', name: SITE.name, sameAs: SITE.url },
+          offers: Object.entries(c.fees).map(([m, fee]) => ({ '@type': 'Offer', name: LENGTH_LABEL[m], price: fee, priceCurrency: 'INR', category: 'Paid' })),
         },
         {
           '@context': 'https://schema.org',
@@ -52,7 +53,7 @@ export default function CourseDetail() {
     { icon: Clock, l: 'Duration', v: courseDuration(c) },
     { icon: Gauge, l: 'Level', v: c.level },
     { icon: MonitorPlay, l: 'Training mode', v: c.modes.join(' · ') },
-    { icon: BadgeCheck, l: 'Certificate', v: 'On completion' },
+    { icon: IndianRupee, l: 'Fee', v: `From ${formatINR(feeFrom(c))}` },
   ]
 
   return (
@@ -95,6 +96,20 @@ export default function CourseDetail() {
           <div className="space-y-8">
             <Block title="Course overview" icon={BadgeCheck}>
               <p className="leading-relaxed text-slate-soft">{c.description}</p>
+            </Block>
+
+            <Block title="Fees & course length" icon={IndianRupee}>
+              <div className="grid gap-4 sm:grid-cols-3">
+                {Object.entries(c.fees).map(([m, fee]) => (
+                  <div key={m} className={`relative rounded-2xl border p-5 text-center ${m === '6' ? 'border-royal bg-royal/[0.04] ring-1 ring-royal/20' : 'border-slate-200'}`}>
+                    {m === '6' && <span className="absolute -top-2.5 left-1/2 -translate-x-1/2 rounded-full bg-royal px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">Best value</span>}
+                    <p className="text-xs font-semibold uppercase tracking-wider text-slate-soft">{LENGTH_LABEL[m]}</p>
+                    <p className="mt-1 font-display text-3xl font-extrabold text-navy">{formatINR(fee)}</p>
+                    <p className="mt-3 border-t border-slate-200 pt-3 text-xs leading-snug text-slate-soft">{c.coverage[m]}</p>
+                  </div>
+                ))}
+              </div>
+              <p className="mt-4 text-sm text-slate-soft">Same fee for online and offline batches. Certificate on completion. Each longer plan includes everything in the shorter one. Ask our counsellor about batch timings.</p>
             </Block>
 
             <div id="curriculum" className="scroll-mt-24">

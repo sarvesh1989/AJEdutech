@@ -55,7 +55,7 @@ export default function HeroVisual() {
           ))}
         </ol>
         <div className="mt-5 flex items-center gap-2 rounded-xl bg-mist px-3 py-2 text-xs font-medium text-navy">
-          <CalendarDays className="h-4 w-4 shrink-0 text-royal" /> Classroom · Online · Weekend batches
+          <CalendarDays className="h-4 w-4 shrink-0 text-royal" /> Online · Offline · Weekend batches
         </div>
       </motion.div>
 

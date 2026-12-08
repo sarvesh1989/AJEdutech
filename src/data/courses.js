@@ -1,5 +1,7 @@
 // Single source of truth for all courses. Pages, cards, finder, forms and admin read from here.
-// `duration: null` means the duration is shared by the counsellor — fill in real values when confirmed.
+// Every course runs in three lengths (4 months, 6 months, 1 year); `fees` holds the ₹ fee for each.
+
+const FEE_FAQ = { q: 'What are the fees and batch timings?', a: null } // answer filled in from `fees` below
 
 export const COURSES = [
   {
@@ -9,9 +11,17 @@ export const COURSES = [
     icon: 'BrainCircuit',
     accent: 'from-[#0B45A8] to-[#4F8BFF]',
     featured: true,
-    duration: '6 Months',
+    duration: '4 Months – 1 Year',
+    // Fee in ₹ for each course length (months → fee). Shown on cards, course page and in FAQs.
+    fees: { 4: 30000, 6: 45000, 12: 75000 },
+    // What each course length covers (shown on packages and the course page).
+    coverage: {
+      4: 'Python for AI, maths & machine learning basics · 2 projects',
+      6: '+ Deep learning, computer vision, NLP & Generative AI · 5 projects',
+      12: 'Complete program + AI deployment & capstone AI app · 8 projects',
+    },
     level: 'Beginner to Advanced',
-    modes: ['Classroom', 'Online', 'Weekend'],
+    modes: ['Online', 'Offline', 'Weekend'],
     tagline: 'From Python foundations to deploying real AI applications.',
     description:
       'A structured 6-month program that takes you from Python and the mathematics behind machine learning to deep learning, computer vision, NLP, generative AI and production deployment — with a hands-on project in every module.',
@@ -34,7 +44,7 @@ export const COURSES = [
       { q: 'Do I need coding experience to join?', a: 'No. The program starts with Python fundamentals. Basic computer familiarity and comfort with school-level maths is enough to begin.' },
       { q: 'Is the program practical or theory-heavy?', a: 'Every module ends with a hands-on project, and the program finishes with a capstone AI app that you build and present.' },
       { q: 'Will I get a certificate?', a: 'Yes, students receive an AJ Edutech course certificate on completing the program and its projects.' },
-      { q: 'What are the fees and batch timings?', a: 'Fees and upcoming batch timings are shared by our counsellor. Contact us or message us on WhatsApp for current details.' },
+      FEE_FAQ,
       { q: 'Which laptop do I need?', a: 'Any laptop with 8 GB RAM is sufficient for most of the course. Heavier deep learning tasks can run on free cloud notebooks.' },
     ],
   },
@@ -44,9 +54,17 @@ export const COURSES = [
     short: 'Programming & Development',
     icon: 'Code2',
     accent: 'from-[#0B45A8] to-[#22C3EE]',
-    duration: null,
+    duration: '4 Months – 1 Year',
+    // Fee in ₹ for each course length (months → fee). Shown on cards, course page and in FAQs.
+    fees: { 4: 25000, 6: 35000, 12: 60000 },
+    // What each course length covers (shown on packages and the course page).
+    coverage: {
+      4: 'C and C++ with object-oriented programming · 2 projects',
+      6: 'C, C++ (advanced) & Python programming · 4 projects',
+      12: 'C, C++, Python, Django web apps & REST APIs · 5 projects',
+    },
     level: 'Beginner to Advanced',
-    modes: ['Classroom', 'Online', 'Weekend'],
+    modes: ['Online', 'Offline', 'Weekend'],
     tagline: 'C, C++, Python, Django and APIs — learn to think like a developer.',
     description:
       'Build strong programming fundamentals with C and C++, move to advanced C++ and Python, then build real web back-ends with Django and REST APIs. Learn problem-solving, clean code and how real software is structured.',
@@ -67,7 +85,7 @@ export const COURSES = [
     faqs: [
       { q: 'Can I join only the Python or C++ part?', a: 'Yes. Speak to our counsellor — module-wise enrolment can be arranged depending on the batch.' },
       { q: 'Is this useful for college exams?', a: 'Yes. C, C++ and Python fundamentals covered here map closely to most university syllabi.' },
-      { q: 'What are the fees and batch timings?', a: 'Fees and batch timings are shared by our counsellor. Contact us or message us on WhatsApp.' },
+      FEE_FAQ,
     ],
   },
   {
@@ -76,9 +94,17 @@ export const COURSES = [
     short: 'Web Designing',
     icon: 'LayoutTemplate',
     accent: 'from-[#7C3AED] to-[#0B45A8]',
-    duration: null,
+    duration: '4 Months – 1 Year',
+    // Fee in ₹ for each course length (months → fee). Shown on cards, course page and in FAQs.
+    fees: { 4: 20000, 6: 30000, 12: 50000 },
+    // What each course length covers (shown on packages and the course page).
+    coverage: {
+      4: 'HTML, CSS & responsive layouts · 2 websites',
+      6: '+ JavaScript, UI design & live portfolio website · 4 projects',
+      12: 'Complete course + modern frameworks & real client-style sites',
+    },
     level: 'Beginner friendly',
-    modes: ['Classroom', 'Online', 'Weekend'],
+    modes: ['Online', 'Offline', 'Weekend'],
     tagline: 'Design and build modern, responsive websites from scratch.',
     description:
       'Learn to design and build beautiful, responsive websites. Start with HTML and CSS, add interactivity with JavaScript, use modern frameworks and finish by publishing real websites online.',
@@ -98,7 +124,7 @@ export const COURSES = [
     faqs: [
       { q: 'Do I need design or coding experience?', a: 'No. The course starts from absolute basics.' },
       { q: 'Will I publish a real website?', a: 'Yes, you will publish your own portfolio website online by the end of the course.' },
-      { q: 'What are the fees and batch timings?', a: 'Fees and batch timings are shared by our counsellor. Contact us or message us on WhatsApp.' },
+      FEE_FAQ,
     ],
   },
   {
@@ -107,9 +133,17 @@ export const COURSES = [
     short: 'Digital Marketing',
     icon: 'TrendingUp',
     accent: 'from-[#F59E0B] to-[#EF4444]',
-    duration: null,
+    duration: '4 Months – 1 Year',
+    // Fee in ₹ for each course length (months → fee). Shown on cards, course page and in FAQs.
+    fees: { 4: 20000, 6: 30000, 12: 55000 },
+    // What each course length covers (shown on packages and the course page).
+    coverage: {
+      4: 'Marketing fundamentals, website & SEO · SEO audit project',
+      6: '+ Google/Meta ads, content, email & analytics · 4 projects',
+      12: 'Complete course + live campaigns & agency-style client work',
+    },
     level: 'Beginner friendly',
-    modes: ['Classroom', 'Online', 'Weekend'],
+    modes: ['Online', 'Offline', 'Weekend'],
     tagline: 'SEO, ads, content and analytics — grow any business online.',
     description:
       'A practical digital marketing course covering SEO, Google Ads, social media, content, email marketing and analytics. Work on live campaigns and learn to measure and improve results.',
@@ -129,7 +163,7 @@ export const COURSES = [
     faqs: [
       { q: 'Is this useful for my own business?', a: 'Yes. Business owners learn to run their own SEO, ads and social media without depending on an agency.' },
       { q: 'Will I work on real campaigns?', a: 'You will plan and set up campaigns and audits on real websites as part of the projects.' },
-      { q: 'What are the fees and batch timings?', a: 'Fees and batch timings are shared by our counsellor. Contact us or message us on WhatsApp.' },
+      FEE_FAQ,
     ],
   },
   {
@@ -138,9 +172,17 @@ export const COURSES = [
     short: 'Social Media Marketing',
     icon: 'Megaphone',
     accent: 'from-[#EC4899] to-[#8B5CF6]',
-    duration: null,
+    duration: '4 Months – 1 Year',
+    // Fee in ₹ for each course length (months → fee). Shown on cards, course page and in FAQs.
+    fees: { 4: 15000, 6: 22000, 12: 40000 },
+    // What each course length covers (shown on packages and the course page).
+    coverage: {
+      4: 'Social strategy, content creation, reels & Canva · 30-day calendar',
+      6: '+ Paid social ads, growth & analytics · 4 projects',
+      12: 'Complete course + influencer collabs & real brand portfolio',
+    },
     level: 'Beginner friendly',
-    modes: ['Classroom', 'Online', 'Weekend'],
+    modes: ['Online', 'Offline', 'Weekend'],
     tagline: 'Build brands and communities on Instagram, YouTube, Facebook & LinkedIn.',
     description:
       'Learn to plan, create and grow on social media. Cover content creation, reels and short video, paid social ads, influencer collaboration and analytics for Instagram, Facebook, YouTube and LinkedIn.',
@@ -158,7 +200,7 @@ export const COURSES = [
     careers: ['Social Media Executive', 'Content Creator', 'Social Media Manager', 'Freelance social media handler'],
     faqs: [
       { q: 'Do I need an expensive camera?', a: 'No. A smartphone is enough for creating reels and short-form content.' },
-      { q: 'What are the fees and batch timings?', a: 'Fees and batch timings are shared by our counsellor. Contact us or message us on WhatsApp.' },
+      FEE_FAQ,
     ],
   },
   {
@@ -167,9 +209,19 @@ export const COURSES = [
     short: 'Laptop & Chip-Level Repair',
     icon: 'Wrench',
     accent: 'from-[#10B981] to-[#0B45A8]',
-    duration: null,
+    duration: '4 Months – 1 Year',
+    // Fee in ₹ for each course length (months → fee). Shown on cards, course page and in FAQs.
+    fees: { 4: 18000, 6: 25000, 12: 40000 },
+    // What each course length covers (shown on packages and the course page).
+    coverage: {
+      4: 'Electronics, laptop architecture, part replacement & software servicing',
+      6: '+ Schematics, power sequence, short finding, soldering & IC replacement',
+      12: 'Full chip-level: BIOS programming, display, liquid damage, MacBook & service-centre business',
+    },
+    // Hardware course: priced on its own and not part of the all-courses package.
+    inPackage: false,
     level: 'Beginner to Advanced',
-    modes: ['Classroom', 'Weekend'],
+    modes: ['Online', 'Offline', 'Weekend'],
     tagline: 'From basic electronics to advanced chip-level motherboard repair, BIOS programming and IC replacement, all on real laptops.',
     description:
       'A complete, job-ready laptop repair program that goes all the way to advanced chip-level work. Start with electronics and laptop architecture, master part replacement and software servicing, then move deep into motherboards: reading schematics and boardview, power sequence, short finding, IC and MOSFET replacement, BIOS programming, display and charging circuits, and liquid-damage recovery. Every module is practised on real faulty boards in our lab, and the course finishes with the skills to run your own service centre.',
@@ -229,10 +281,28 @@ export const COURSES = [
       { q: 'Are MacBooks covered?', a: 'Yes. The course includes an introduction to MacBook board sections, Type-C charging and common MacBook faults.' },
       { q: 'Will I get a certificate?', a: 'Yes, students receive an AJ Edutech course certificate on completing the course and its practical work.' },
       { q: 'Can I start my own repair business after this?', a: 'Yes. The course covers the technical skills plus service-centre practice: estimates, sourcing parts, pricing and setting up a shop.' },
-      { q: 'What are the fees and batch timings?', a: 'Fees and batch timings are shared by our counsellor. Contact us or message us on WhatsApp.' },
+      FEE_FAQ,
     ],
   },
 ]
+
+export const formatINR = (n) => `₹${n.toLocaleString('en-IN')}`
+export const LENGTH_LABEL = { 4: '4 Months', 6: '6 Months', 12: '1 Year' }
+export const PACKAGE_COURSES = COURSES.filter((c) => c.inPackage !== false)
+export const SEPARATE_COURSES = COURSES.filter((c) => c.inPackage === false)
+export const feeFrom = (c) => Math.min(...Object.values(c.fees))
+
+// Fill each course's fee FAQ from its fee table, so the answer never disagrees with the prices shown.
+for (const c of COURSES) {
+  c.faqs = c.faqs.map((f) =>
+    f === FEE_FAQ
+      ? {
+          q: f.q,
+          a: `Fees: ${Object.entries(c.fees).map(([m, fee]) => `${LENGTH_LABEL[m]} – ${formatINR(fee)}`).join(', ')}. The fee is the same for online and offline batches. Batch timings are shared by our counsellor — contact us or message us on WhatsApp.`,
+        }
+      : f,
+  )
+}
 
 export const getCourse = (slug) => COURSES.find((c) => c.slug === slug)
 export const courseDuration = (c) => c.duration || 'Flexible batches'

@@ -29,7 +29,7 @@ h1, h2, h3, h4, .font-display { font-family: var(--font-display), "Hind"; letter
 
 /* Tagline ticker: slides left by half its width (one row) and repeats seamlessly */
 @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.ticker-track { animation: ticker 40s linear infinite; }
+.ticker-track { animation: ticker 90s linear infinite; }
 @media (prefers-reduced-motion: reduce) {
   .ticker-track { animation: none; flex-wrap: wrap; width: 100%; justify-content: center; }
   .ticker-track > [aria-hidden] { display: none; }
@@ -76,3 +76,17 @@ h1, h2, h3, h4, .font-display { font-family: var(--font-display), "Hind"; letter
 .edge-flow { stroke-dasharray: 4 6; animation: dash 2.4s linear infinite; }
 @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 .floaty { animation: floaty 6s ease-in-out infinite; }
+
+/* Course-length badge: ring text turns one way, dashed ring the other */
+@keyframes spin-cw { to { transform: rotate(360deg); } }
+@keyframes spin-ccw { to { transform: rotate(-360deg); } }
+.ring-spin { transform-origin: 50% 50%; transform-box: view-box; animation: spin-cw 22s linear infinite; }
+.ring-spin-rev { transform-origin: 50% 50%; transform-box: view-box; animation: spin-ccw 30s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .ring-spin, .ring-spin-rev, .floaty { animation: none; }
+}
+
+/* Package offer card: a light sweep across the price */
+@keyframes shine { from { transform: translateX(-120%) skewX(-20deg); } to { transform: translateX(260%) skewX(-20deg); } }
+.shine::after { content: ""; position: absolute; inset: 0; width: 40%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); animation: shine 3.2s ease-in-out infinite; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .shine::after { animation: none; display: none; } }
