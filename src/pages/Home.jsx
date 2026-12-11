@@ -33,27 +33,27 @@ function Hero() {
         <div>
           <motion.span {...fade(0)} className="eyebrow-dark !text-sm !normal-case !tracking-normal">
             <Sparkles className="h-3.5 w-3.5" />
-            <span>Seekho Aaj</span> •
-            <span>Sikho Ajj</span> •
-            <span>Learn Today</span>
+            <span>Learn Today</span> •
+            <span>Build Skills</span> •
+            <span>Create Tomorrow</span>
           </motion.span>
 
-          {/* Main hook (Hinglish) */}
+          {/* Main hook */}
           <motion.h1 {...fade(0.08)} className="mt-6 text-[40px] font-extrabold leading-[1.1] text-white sm:text-[52px] lg:text-[42px] xl:text-[54px] 2xl:text-[58px]">
-            Kahan Bhatak Rahe Ho?
+            Industry-Ready IT Training
             <span className="relative mt-1 block w-fit sm:whitespace-nowrap">
-              <span className="bg-gradient-to-r from-gold via-[#FFE680] to-gold bg-clip-text text-transparent">AJ EDUTECH Aao!</span>
+              <span className="bg-gradient-to-r from-gold via-[#FFE680] to-gold bg-clip-text text-transparent">for a Future-Ready Career</span>
               <span className="absolute -bottom-1 left-0 h-1.5 w-full rounded-full bg-gradient-to-r from-gold via-gold/60 to-transparent" aria-hidden="true" />
             </span>
           </motion.h1>
 
-          {/* Hinglish taglines */}
+          {/* Taglines */}
           <motion.div {...fade(0.14)} className="mt-7 max-w-xl space-y-1.5">
             <p className="font-display text-2xl font-bold leading-snug text-white sm:text-[28px]">
-              Hunar Seekho, <span className="text-gold">Bhavishya Banao!</span>
+              Practical Skills. <span className="text-gold">Professional Training.</span>
             </p>
             <p className="font-display text-xl font-bold leading-snug text-white/90 sm:text-2xl">
-              Sahi Hunar, Pakka Bhavishya — <span className="whitespace-nowrap"><span className="text-gold">AJ EDUTECH</span> De Naal!</span>
+              Trusted IT &amp; Technology Education — <span className="whitespace-nowrap"><span className="text-gold">AJ EDUTECH</span>, Chandigarh</span>
             </p>
           </motion.div>
 
@@ -100,10 +100,10 @@ function FeaturedAI() {
       <div className="container-x relative grid gap-14 lg:grid-cols-2">
         <Reveal>
           <span className="eyebrow"><Rocket className="h-3.5 w-3.5" /> Featured Program</span>
-          <h2 className="mt-4 text-3xl font-extrabold text-navy sm:text-5xl">Artificial Intelligence <span className="text-royal">Professional Program</span></h2>
+          <h2 className="mt-4 text-3xl font-extrabold text-navy sm:text-5xl">Advanced Diploma in <span className="text-royal">AI, ML &amp; Generative AI</span></h2>
           <p className="mt-5 text-lg text-slate-soft">{ai.description}</p>
           <div className="mt-8 grid grid-cols-3 gap-3">
-            {[['6', 'Months'], ['7', 'Modules'], ['8', 'Projects']].map(([n, l]) => (
+            {[['12', 'Months'], [String(ai.modules.length), 'Modules'], [String(ai.projects.length), 'Projects']].map(([n, l]) => (
               <div key={l} className="rounded-2xl border border-royal/10 bg-mist p-4 text-center">
                 <p className="font-display text-3xl font-extrabold text-royal">{n}</p>
                 <p className="text-sm text-slate-soft">{l}</p>
@@ -122,7 +122,7 @@ function FeaturedAI() {
           <div className="relative rounded-3xl bg-navy p-6 shadow-[0_40px_80px_-30px_rgba(7,26,61,0.6)] sm:p-8">
             <div className="grid-lines absolute inset-0 rounded-3xl opacity-60" />
             <p className="relative mb-6 flex items-center justify-between text-sm font-semibold text-white/70">
-              <span>Curriculum roadmap</span><span className="rounded-full bg-gold px-3 py-1 text-xs text-navy">6 Months</span>
+              <span>Curriculum roadmap</span><span className="rounded-full bg-gold px-3 py-1 text-xs text-navy">12 Months</span>
             </p>
             <ol className="relative space-y-3">
               {ai.modules.map((m, i) => (
@@ -178,7 +178,7 @@ function Journey() {
   const steps = [
     { icon: MousePointerClick, t: 'Explore Courses', d: 'Browse programs and curricula' },
     { icon: Compass, t: 'Find Your Course', d: 'Take the 1-minute Course Finder' },
-    { icon: PhoneCall, t: 'Talk to Counsellor', d: 'Get fees, batches and guidance' },
+    { icon: PhoneCall, t: 'Talk to Counsellor', d: 'Get batches and guidance' },
     { icon: BookOpenCheck, t: 'Start Learning', d: 'Join your batch and start building' },
   ]
   return (
@@ -247,9 +247,9 @@ export function AdmissionCTA() {
             <div className="absolute -bottom-24 left-1/2 h-64 w-[600px] -translate-x-1/2 rounded-full bg-gold/20 blur-3xl" />
             <div className="relative">
               <span className="eyebrow-dark">Admissions Open</span>
-              <p className="font-display mx-auto mt-5 max-w-2xl text-2xl font-bold text-gold sm:text-3xl">Bhatakna Chhodo, Hunar Se Judo!</p>
+              <p className="font-display mx-auto mt-5 max-w-2xl text-2xl font-bold text-gold sm:text-3xl">Enrol in an Industry-Focused Program Today</p>
               <h2 className="mx-auto mt-3 max-w-2xl text-3xl font-extrabold text-white sm:text-5xl">Your Future Starts with the <span className="text-gold">Right Skills.</span></h2>
-              <p className="mx-auto mt-4 max-w-xl text-lg text-white/75">Aapka sapna, hamari training — aur success ki taraf aapka pehla kadam! Aaj ki practical training, kal ke behtar career ke liye.</p>
+              <p className="mx-auto mt-4 max-w-xl text-lg text-white/75">Expert-led, project-based training in AI, programming, web design, digital marketing and hardware — built to prepare you for the technology workplace.</p>
               <div className="mt-9 flex flex-wrap justify-center gap-3">
                 <Link to="/contact" className="btn-ghost !px-6 !py-3.5"><PhoneCall className="h-4 w-4" /> Talk to Counsellor</Link>
                 <a href={waLink(GENERAL_WA)} target="_blank" rel="noopener noreferrer" className="btn-wa !px-6 !py-3.5"><WhatsAppIcon /> WhatsApp Enquiry</a>
@@ -266,7 +266,7 @@ function Contact() {
   return (
     <section className="bg-mist py-24" id="contact">
       <div className="container-x">
-        <SectionHeading eyebrow="Student Enquiry" title="Get in touch with us" text="Have a question about a course, fees or batches? We're happy to help." />
+        <SectionHeading eyebrow="Student Enquiry" title="Get in touch with us" text="Have a question about a course or batches? We're happy to help." />
         <ContactBlock source="Website" />
       </div>
     </section>

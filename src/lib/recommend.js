@@ -1,11 +1,11 @@
 import { COURSES, getCourse } from '../data/courses'
 
 export const QUESTIONS = [
-  { id: 'who', title: 'Who are you?', hint: 'Aap kaun hain?', options: ['School Student', 'College Student', 'Graduate', 'Working Professional', 'Business Owner'] },
-  { id: 'interest', title: 'What interests you most?', hint: 'Aapka interest kya hai?', options: ['AI & Technology', 'Programming', 'Web Designing', 'Digital Marketing', 'Computer Hardware'] },
-  { id: 'level', title: 'Your current skill level?', hint: 'Current skill level?', options: ['Beginner', 'Basic Knowledge', 'Intermediate'] },
-  { id: 'goal', title: 'What is your goal?', hint: 'Aapka goal kya hai?', options: ['Job', 'Freelancing', 'Business', 'Skill Development', 'Career Change'] },
-  { id: 'mode', title: 'Preferred training mode?', hint: 'Training mode?', options: ['Online', 'Offline', 'Weekend'] },
+  { id: 'who', title: 'Who are you?', options: ['School Student', 'College Student', 'Graduate', 'Working Professional', 'Business Owner'] },
+  { id: 'interest', title: 'What interests you most?', options: ['AI & Technology', 'Programming', 'Web Designing', 'Digital Marketing', 'Computer Hardware'] },
+  { id: 'level', title: 'Your current skill level?', options: ['Beginner', 'Basic Knowledge', 'Intermediate'] },
+  { id: 'goal', title: 'What is your goal?', options: ['Job', 'Freelancing', 'Business', 'Skill Development', 'Career Change'] },
+  { id: 'mode', title: 'Preferred training mode?', options: ['Online', 'Offline', 'Weekend'] },
 ]
 
 // Weighted scoring: each answer adds points to courses. Highest score wins; runner-up shown as alternative.

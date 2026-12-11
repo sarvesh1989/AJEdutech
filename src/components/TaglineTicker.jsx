@@ -3,15 +3,15 @@ import { SITE } from '../data/site'
 
 // Scrolling strip of taglines under the navbar. Edit this list to change what scrolls.
 const ITEMS = [
-  'Kahan Bhatak Rahe Ho? AJ EDUTECH Aao!',
+  'Industry-Ready IT Training for a Future-Ready Career',
   'Learn Today, Lead Tomorrow!',
-  'Sahi Hunar, Pakka Bhavishya — AJ EDUTECH De Naal!',
-  'Sirf Padhai Nahi, Industry-Ready Skills Ki Taiyari!',
-  'Hunar Seekho, Bhavishya Banao!',
+  'Trusted IT & Technology Education in Chandigarh',
+  'Expert-Led, Project-Based Learning',
+  'Practical Skills. Professional Training.',
   'NEW: Advanced Laptop & Chip-Level Repair Course',
-  'Sirf Certificate Nahi, Real-World Skills Ka Experience!',
+  'Real-World Skills and Hands-On Experience',
   'Build Skills, Build Confidence, Build Your Future!',
-  'Ab Sirf Job Ki Talaash Nahi, Job-Ready Banne Ki Taiyari!',
+  'Prepare to Become Job-Ready',
   'From Beginner to Professional, Your Journey Starts Here!',
   `Call ${SITE.phones.join(' / ')}`,
 ]

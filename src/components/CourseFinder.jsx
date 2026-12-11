@@ -89,7 +89,7 @@ export default function CourseFinder() {
         <AnimatePresence mode="wait">
           {!done ? (
             <motion.div key={step} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} transition={{ duration: 0.25 }}>
-              <p className="text-sm font-medium text-gold/90">{q.hint}</p>
+              {q.hint && <p className="text-sm font-medium text-gold/90">{q.hint}</p>}
               <h3 className="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">{q.title}</h3>
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 {q.options.map((o) => (
@@ -140,7 +140,7 @@ export default function CourseFinder() {
                   className="btn-wa"
                   target="_blank"
                   rel="noopener noreferrer"
-                  href={waLink(`Hello AJ Edutech, the Course Finder recommended the ${result.course.name} for me (${answers.who}, ${answers.level}, goal: ${answers.goal}, prefer ${answers.mode}). Please share fees and batch details.`)}
+                  href={waLink(`Hello AJ Edutech, the Course Finder recommended the ${result.course.name} for me (${answers.who}, ${answers.level}, goal: ${answers.goal}, prefer ${answers.mode}). Please share batch details.`)}
                 >
                   <WhatsAppIcon /> WhatsApp
                 </a>

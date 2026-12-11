@@ -5,10 +5,10 @@ export function waLink(message) {
 }
 
 export function courseWaMessage(courseName) {
-  return `Hello AJ Edutech, I am interested in the ${courseName}. Please share the syllabus, duration, fees and upcoming batch details.`
+  return `Hello AJ Edutech, I am interested in the ${courseName}. Please share the syllabus, duration and upcoming batch details.`
 }
 
-export const GENERAL_WA = 'Hello AJ Edutech, I would like to know more about your courses, fees and upcoming batches.'
+export const GENERAL_WA = 'Hello AJ Edutech, I would like to know more about your courses and upcoming batches.'
 
 // Admin → student
 export function waToNumber(phone, message) {
@@ -18,16 +18,17 @@ export function waToNumber(phone, message) {
 }
 
 // Website form → institute's WhatsApp, with the visitor's details pre-filled.
-export function enquiryWaMessage({ name, phone, email, courseName, message, extra }) {
+export function enquiryWaMessage({ name, phone, email, courseName, mode, message, extra }) {
   const details = [
     `Name: ${name.trim()}`,
     `Mobile: ${phone.trim()}`,
     email?.trim() ? `Email: ${email.trim()}` : null,
     courseName ? `Course: ${courseName}` : null,
+    mode ? `Preferred mode: ${mode}` : null,
     extra || null,
     message?.trim() ? `Message: ${message.trim()}` : null,
   ].filter(Boolean)
-  return ['Hello AJ Edutech, I would like to enquire about a course.', '', ...details, '', 'Please share fees and the next batch details.'].join('\n')
+  return ['Hello AJ Edutech, I would like to enquire about a course.', '', ...details, '', 'Please share the next batch details.'].join('\n')
 }
 
 // Call directly inside the submit handler (before any await) so the browser doesn't block the new tab.

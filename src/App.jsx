@@ -11,6 +11,10 @@ const About = lazy(() => import('./pages/About'))
 const Contact = lazy(() => import('./pages/Contact'))
 const CourseFinderPage = lazy(() => import('./pages/CourseFinderPage'))
 const Blog = lazy(() => import('./pages/Blog'))
+const RefundPolicy = lazy(() => import('./pages/RefundPolicy'))
+const FaqPage = lazy(() => import('./pages/FaqPage'))
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
+const Terms = lazy(() => import('./pages/Terms'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'))
 const Dashboard = lazy(() => import('./pages/admin/Dashboard'))
@@ -36,6 +40,10 @@ export default function App() {
               <Route path="contact" element={<Contact />} />
               <Route path="course-finder" element={<CourseFinderPage />} />
               <Route path="blog" element={<Blog />} />
+              <Route path="faq" element={<FaqPage />} />
+              <Route path="privacy-policy" element={<PrivacyPolicy />} />
+              <Route path="terms" element={<Terms />} />
+              <Route path="refund-policy" element={<RefundPolicy />} />
               <Route path="*" element={<NotFound />} />
             </Route>
             <Route path="admin" element={<AdminLayout />}>

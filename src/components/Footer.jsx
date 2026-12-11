@@ -29,7 +29,7 @@ export default function Footer() {
         <div>
           <h3 className="mb-4 text-sm font-semibold uppercase tracking-widest text-gold">Explore</h3>
           <ul className="space-y-2.5 text-sm text-white/70">
-            {[['/course-finder', 'AI Course Finder'], ['/projects', 'Student Projects'], ['/about', 'About Us'], ['/blog', 'Blog'], ['/contact', 'Contact']].map(([to, l]) => (
+            {[['/course-finder', 'AI Course Finder'], ['/projects', 'Student Projects'], ['/about', 'About Us'], ['/blog', 'Blog'], ['/faq', 'FAQ'], ['/contact', 'Contact']].map(([to, l]) => (
               <li key={to}><Link className="hover:text-white" to={to}>{l}</Link></li>
             ))}
           </ul>
@@ -46,7 +46,7 @@ export default function Footer() {
       <div className="relative border-t border-white/10">
         <div className="container-x flex flex-col items-center justify-between gap-2 py-6 text-xs text-white/45 sm:flex-row">
           <p>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</p>
-          <p>Learn Today • Build Skills • Create Tomorrow</p>
+          <p className="flex flex-wrap items-center gap-x-4"><Link className="hover:text-white" to="/privacy-policy">Privacy Policy</Link><Link className="hover:text-white" to="/terms">Terms &amp; Conditions</Link><Link className="hover:text-white" to="/refund-policy">Refund &amp; Cancellation Policy</Link><span>Learn Today • Build Skills • Create Tomorrow</span></p>
         </div>
       </div>
     </footer>

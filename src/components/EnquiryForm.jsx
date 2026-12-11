@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { CheckCircle2, Send } from 'lucide-react'
 import { COURSES, getCourse } from '../data/courses'
 import { createEnquiry } from '../lib/store'
@@ -41,7 +42,7 @@ export function SuccessPanel({ title, text, courseSlug, waMessage }) {
 }
 
 export default function EnquiryForm({ defaultCourse = '', source = 'Website', compact = false }) {
-  const [f, setF] = useState({ name: '', phone: '', email: '', course: defaultCourse, message: '' })
+  const [f, setF] = useState({ name: '', phone: '', email: '', course: defaultCourse, mode: '', message: '', consent: false })
   const [errors, setErrors] = useState({})
   const [state, setState] = useState('idle')
   const [waMessage, setWaMessage] = useState('')
@@ -51,6 +52,7 @@ export default function EnquiryForm({ defaultCourse = '', source = 'Website', co
     e.preventDefault()
     const v = validateContact(f)
     if (!f.course) v.course = 'Please choose a course'
+    if (!f.consent) v.consent = 'Please agree to the Privacy Policy to continue'
     setErrors(v)
     if (Object.keys(v).length) return
     // Send the enquiry to the institute's WhatsApp with all details filled in.
@@ -59,11 +61,11 @@ export default function EnquiryForm({ defaultCourse = '', source = 'Website', co
     setWaMessage(msg)
     setState('done')
     // Also keep a copy (Supabase if configured, otherwise this browser) — never blocks the visitor.
-    createEnquiry({ ...f, source }).catch(() => {})
+    createEnquiry({ ...f, consent: undefined, source }).catch(() => {})
   }
 
   if (state === 'done')
-    return <SuccessPanel title="Almost done!" text="WhatsApp has opened with your enquiry. Please press Send there and our counsellor will reply with course details, fees and batch timings." courseSlug={f.course} waMessage={waMessage} />
+    return <SuccessPanel title="Almost done!" text="WhatsApp has opened with your enquiry. Please press Send there and our counsellor will reply with course details and batch timings." courseSlug={f.course} waMessage={waMessage} />
 
   return (
     <form onSubmit={submit} noValidate className="space-y-4">
@@ -83,13 +85,28 @@ export default function EnquiryForm({ defaultCourse = '', source = 'Website', co
             {COURSES.map((c) => <option key={c.slug} value={c.slug}>{c.short}</option>)}
           </select>
         </Field>
+        <Field label="Preferred learning mode" id="eq-mode" optional>
+          <select id="eq-mode" className="input" value={f.mode} onChange={set('mode')}>
+            <option value="">Select a mode</option>
+            {['Classroom', 'Online', 'Hybrid'].map((m) => <option key={m} value={m}>{m}</option>)}
+          </select>
+        </Field>
       </div>
-      <Field label="Message" id="eq-msg" optional>
+      <Field label="Your message" id="eq-msg" optional>
         <textarea id="eq-msg" rows={compact ? 2 : 3} className="input resize-none" value={f.message} onChange={set('message')} placeholder="Any questions about the course?" />
       </Field>
+      <div>
+        <label className="flex items-start gap-3 text-sm text-slate-soft">
+          <input type="checkbox" checked={f.consent} onChange={(e) => setF({ ...f, consent: e.target.checked })} className="mt-1 h-4 w-4 shrink-0 accent-royal" />
+          <span>
+            I agree to the <Link to="/privacy-policy" target="_blank" className="font-semibold text-royal underline">Privacy Policy</Link> of AJ Edutech Pvt Ltd and consent to the use of my personal information for responding to my course enquiry.
+          </span>
+        </label>
+        {errors.consent && <p className="mt-1 text-xs text-red-600" role="alert">{errors.consent}</p>}
+      </div>
       <button className="btn-gold w-full !py-3.5">
         <Send className="h-4 w-4" />
-        Send Enquiry
+        Submit Enquiry
       </button>
       <p className="text-center text-xs text-slate-400">Your enquiry opens in WhatsApp. We only use your details to contact you about courses.</p>
     </form>

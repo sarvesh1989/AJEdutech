@@ -27,7 +27,10 @@ export default function ContactBlock({ source = 'Contact' }) {
             </div>
           </div>
         ))}
-        <a href={waLink(GENERAL_WA)} target="_blank" rel="noopener noreferrer" className="btn-wa w-full !py-3.5"><WhatsAppIcon /> Chat on WhatsApp</a>
+        <div className="grid gap-3 sm:grid-cols-2">
+          <a href={waLink(GENERAL_WA)} target="_blank" rel="noopener noreferrer" className="btn-wa w-full !py-3.5"><WhatsAppIcon /> Chat on WhatsApp</a>
+          <a href={`tel:${SITE.phone.replace(/\s/g, '')}`} className="btn-blue w-full !py-3.5"><Phone className="h-4 w-4" /> Call Now</a>
+        </div>
         <div className="card min-h-56 flex-1 overflow-hidden">
           <iframe
             title="AJ Edutech location map"
@@ -41,7 +44,7 @@ export default function ContactBlock({ source = 'Contact' }) {
       <div className="flex flex-col gap-4 lg:col-span-3">
         <div className="card p-6 sm:p-8">
           <h3 className="font-display text-2xl font-bold text-navy">Send us an enquiry</h3>
-          <p className="mb-6 mt-1 text-slate-soft">Get course details, fees and the next batch date.</p>
+          <p className="mb-6 mt-1 text-slate-soft">Interested in joining AJ Edutech? Fill out the form and our admission team will contact you.</p>
           <EnquiryForm source={source} />
         </div>
         <div className="card p-6 sm:p-8">

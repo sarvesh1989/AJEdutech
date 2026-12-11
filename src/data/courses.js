@@ -1,51 +1,58 @@
 // Single source of truth for all courses. Pages, cards, finder, forms and admin read from here.
-// Every course runs in three lengths (4 months, 6 months, 1 year); `fees` holds the ₹ fee for each.
+// Courses run in different lengths (4 months, 6 months, 1 year).
 
-const FEE_FAQ = { q: 'What are the fees and batch timings?', a: null } // answer filled in from `fees` below
+const FEE_FAQ = { q: 'What are the batch timings and course lengths?', a: null }
 
 export const COURSES = [
   {
     slug: 'artificial-intelligence',
-    name: 'Artificial Intelligence Professional Program',
-    short: 'AI & Emerging Technology',
+    name: 'Advanced Diploma in Artificial Intelligence, Machine Learning & Generative AI',
+    short: 'AI, ML & Generative AI',
     icon: 'BrainCircuit',
     accent: 'from-[#0B45A8] to-[#4F8BFF]',
     featured: true,
-    duration: '4 Months – 1 Year',
-    // Fee in ₹ for each course length (months → fee). Shown on cards, course page and in FAQs.
-    fees: { 4: 30000, 6: 45000, 12: 75000 },
-    // What each course length covers (shown on packages and the course page).
+    duration: '12 Months',
+    // What the course covers (shown on the course page).
     coverage: {
-      4: 'Python for AI, maths & machine learning basics · 2 projects',
-      6: '+ Deep learning, computer vision, NLP & Generative AI · 5 projects',
-      12: 'Complete program + AI deployment & capstone AI app · 8 projects',
+      12: 'Python, data science, ML, deep learning, computer vision, NLP, Generative AI, AI agents & deployment · 8 projects',
     },
     level: 'Beginner to Advanced',
-    modes: ['Online', 'Offline', 'Weekend'],
-    tagline: 'From Python foundations to deploying real AI applications.',
-    description:
-      'A structured 6-month program that takes you from Python and the mathematics behind machine learning to deep learning, computer vision, NLP, generative AI and production deployment — with a hands-on project in every module.',
-    tags: ['Python', 'Machine Learning', 'Deep Learning', 'Generative AI'],
-    skills: ['Python programming for AI', 'Data handling with NumPy & Pandas', 'Supervised & unsupervised ML', 'Neural networks & deep learning', 'Computer vision & NLP', 'Prompt engineering & LLM apps', 'Model deployment with APIs', 'Responsible & ethical AI'],
-    tools: ['Python', 'Jupyter', 'NumPy', 'Pandas', 'Scikit-learn', 'TensorFlow / Keras', 'OpenCV', 'FastAPI', 'Git & GitHub'],
-    modules: [
-      { title: 'AI Foundations & Python for AI', topics: ['Python essentials', 'NumPy & Pandas', 'Data visualisation', 'AI landscape overview'], project: 'Python Data Toolkit for AI Workflows' },
-      { title: 'The Mathematics Behind the Machine', topics: ['Linear algebra & statistics', 'Regression & classification', 'Model evaluation', 'Scikit-learn workflows'], project: 'Predicting Loan Default with Scikit-learn' },
-      { title: 'Neural Networks & Deep Learning', topics: ['Perceptrons & backpropagation', 'Activation & loss functions', 'Training & regularisation', 'Keras fundamentals'], project: 'Handwritten Digit Recognition with Keras' },
-      { title: 'Teaching Machines to See & Read', topics: ['CNNs for images', 'Image preprocessing', 'Text processing & embeddings', 'Sentiment analysis'], project: 'Traffic Sign Classifier and Sentiment Engine' },
-      { title: 'Generative AI for Engineers', topics: ['How LLMs work', 'Prompt engineering', 'Building with AI APIs', 'Retrieval & assistants'], project: 'Prompt-Engineered Content Assistant' },
-      { title: 'Shipping AI: Ethics & Deployment', topics: ['Bias, privacy & responsible AI', 'Model serialisation', 'REST APIs with FastAPI', 'Deploying to the cloud'], project: 'Deploy an Image Classifier as a FastAPI Service' },
-      { title: 'Capstone: Build & Deploy an AI App', topics: ['Problem scoping', 'End-to-end build', 'Testing & deployment', 'Presentation'], project: 'Capstone Submission and Panel Presentation' },
+    modes: ['Classroom', 'Online', 'Hybrid'],
+    eligibility: '10+2 or equivalent; basic computer knowledge recommended',
+    assessment: 'Practical assessments, capstone project and viva',
+    whyThis: [
+      'Structured learning path from programming fundamentals to modern AI applications',
+      'Hands-on practice with widely used AI and data tools',
+      'Mini-projects and a final capstone to demonstrate applied skills',
+      'Portfolio, resume, and interview preparation',
     ],
-    projects: ['Python Data Toolkit', 'Loan Default Prediction', 'Handwritten Digit Recognition', 'Traffic Sign Classification', 'Sentiment Analysis Engine', 'AI Content Assistant', 'Image Classifier API', 'Capstone AI App'],
-    whoCanJoin: ['College students (any stream)', 'Graduates looking for a tech career', 'Working professionals moving into AI', 'Developers who want to add ML skills', 'School students (Class 11–12) with strong interest in coding'],
-    careers: ['Machine Learning Engineer (entry level)', 'AI / ML Intern', 'Data Analyst', 'Python Developer', 'AI Application Developer', 'Freelance AI solutions builder'],
+    tagline: 'A 12-month professional program from Python fundamentals to deploying real AI applications.',
+    description:
+      'A comprehensive, beginner-to-advanced program introducing students to Python programming, data science, Machine Learning, Deep Learning, Computer Vision, Natural Language Processing, Generative AI, AI agents, and application deployment. The course combines conceptual learning with practical labs, assignments, and project work.',
+    tags: ['Python', 'Machine Learning', 'Deep Learning', 'Generative AI'],
+    skills: ['Write Python programs', 'Analyze datasets with NumPy & Pandas', 'Train and evaluate ML models', 'Develop introductory deep-learning, NLP & computer vision applications', 'Build LLM-based assistants and AI agents', 'Integrate AI into applications and deploy them', 'Responsible & ethical AI', 'Present a project portfolio'],
+    tools: ['Python', 'NumPy', 'Pandas', 'Scikit-learn', 'TensorFlow', 'PyTorch', 'OpenCV', 'Hugging Face', 'SQL', 'Streamlit', 'FastAPI', 'GitHub', 'LLM APIs'],
+    modules: [
+      { title: 'Months 1–2 · Programming, Mathematics & Data Science', topics: ['Computer fundamentals and introduction to AI', 'Python: variables, data types, control flow, functions, collections, files, exceptions and OOP', 'Probability, statistics and linear algebra', 'NumPy, Pandas, data cleaning, preprocessing, visualization and EDA'], project: 'Python student-management exercise and sales-data analysis' },
+      { title: 'Month 3 · Machine Learning', topics: ['Supervised and unsupervised learning', 'Linear/logistic regression, decision trees, random forests, KNN, SVM and clustering', 'Feature engineering, model training/testing and evaluation', 'Optimization'], project: 'House-price prediction and customer segmentation' },
+      { title: 'Month 4 · Advanced ML & Deep Learning', topics: ['Ensemble methods, hyperparameter tuning and model optimization', 'Neural networks, activation functions, backpropagation and regularization', 'TensorFlow/Keras or PyTorch', 'Introductory GPU training'], project: 'Neural-network prediction model' },
+      { title: 'Month 5 · Computer Vision', topics: ['Image processing and OpenCV', 'CNN-based image classification', 'Object detection and segmentation fundamentals', 'Transfer learning and pretrained models'], project: 'Image classification or object-detection application' },
+      { title: 'Month 6 · Natural Language Processing', topics: ['Text preprocessing, tokenization, stemming and lemmatization', 'Bag of Words, TF-IDF, text classification and sentiment analysis', 'Word embeddings, RNN/LSTM/GRU', 'Transformer fundamentals'], project: 'Sentiment-analysis system' },
+      { title: 'Month 7 · Generative AI & LLMs', topics: ['Generative AI and large language model concepts', 'Prompt engineering and AI APIs', 'Text generation, summarization and translation', 'Embeddings, vector databases, RAG and fine-tuning fundamentals'], project: 'Chatbot and document Q&A assistant' },
+      { title: 'Month 8 · AI Agents & Automation', topics: ['Agents, tool/function calling, planning and workflows', 'Introduction to LangChain and LangGraph', 'Business automation', 'Evaluation and safety'], project: 'AI assistant or workflow automation' },
+      { title: 'Month 9 · AI Application Development & Deployment', topics: ['Streamlit, Flask/FastAPI, REST APIs and JSON', 'SQL and database fundamentals', 'Git and GitHub', 'Model integration, deployment, Docker and cloud fundamentals'], project: 'Deploy an AI-powered web application' },
+      { title: 'Month 10 · Advanced Applications & Responsible AI', topics: ['Speech recognition and text-to-speech; multimodal AI fundamentals', 'Recommendation systems and reinforcement-learning introduction', 'Model evaluation and monitoring', 'AI ethics, fairness, privacy, security and responsible use'], project: 'Recommendation system or speech-enabled assistant' },
+      { title: 'Months 11–12 · Capstone & Career Preparation', topics: ['Project planning, data preparation, model development, testing and optimization', 'Application integration, deployment and documentation', 'Final capstone presentation and viva', 'Portfolio/GitHub, resume, technical assessments and mock interviews'], project: 'Final capstone: end-to-end AI application' },
+    ],
+    projects: ['Student Performance Prediction', 'House Price Prediction', 'Customer Segmentation', 'Image Classification / Object Detection', 'Sentiment Analysis', 'AI Chatbot / Document Q&A', 'AI Personal Assistant', 'Final Capstone Project'],
+    whoCanJoin: ['Students with 10+2 or equivalent', 'Graduates looking for a tech career', 'Working professionals moving into AI', 'Anyone with basic computer knowledge (recommended)'],
+    careers: ['Junior AI Developer', 'Junior Machine Learning Engineer', 'Python Developer', 'Data Analyst', 'Junior Data Scientist', 'Generative AI Application Developer', 'Junior Computer Vision Developer'],
     faqs: [
-      { q: 'Do I need coding experience to join?', a: 'No. The program starts with Python fundamentals. Basic computer familiarity and comfort with school-level maths is enough to begin.' },
-      { q: 'Is the program practical or theory-heavy?', a: 'Every module ends with a hands-on project, and the program finishes with a capstone AI app that you build and present.' },
-      { q: 'Will I get a certificate?', a: 'Yes, students receive an AJ Edutech course certificate on completing the program and its projects.' },
+      { q: 'Do I need coding experience to join?', a: 'No. The program starts with Python fundamentals. Eligibility is 10+2 or equivalent; basic computer knowledge is recommended.' },
+      { q: 'Is the program practical or theory-heavy?', a: 'It combines conceptual learning with practical labs, assignments and project work, and finishes with a capstone project and viva.' },
+      { q: 'Will I get a certificate?', a: 'Yes, students receive an AJ Edutech certificate on completing the program. Assessment is through practical assessments, the capstone project and a viva.' },
       FEE_FAQ,
-      { q: 'Which laptop do I need?', a: 'Any laptop with 8 GB RAM is sufficient for most of the course. Heavier deep learning tasks can run on free cloud notebooks.' },
+      { q: 'Is placement guaranteed?', a: 'No. Career readiness depends on individual performance and employer requirements, and no placement guarantee is implied. We do help with portfolio, resume and interview preparation.' },
     ],
   },
   {
@@ -55,8 +62,6 @@ export const COURSES = [
     icon: 'Code2',
     accent: 'from-[#0B45A8] to-[#22C3EE]',
     duration: '4 Months – 1 Year',
-    // Fee in ₹ for each course length (months → fee). Shown on cards, course page and in FAQs.
-    fees: { 4: 25000, 6: 35000, 12: 60000 },
     // What each course length covers (shown on packages and the course page).
     coverage: {
       4: 'C and C++ with object-oriented programming · 2 projects',
@@ -95,8 +100,6 @@ export const COURSES = [
     icon: 'LayoutTemplate',
     accent: 'from-[#7C3AED] to-[#0B45A8]',
     duration: '4 Months – 1 Year',
-    // Fee in ₹ for each course length (months → fee). Shown on cards, course page and in FAQs.
-    fees: { 4: 20000, 6: 30000, 12: 50000 },
     // What each course length covers (shown on packages and the course page).
     coverage: {
       4: 'HTML, CSS & responsive layouts · 2 websites',
@@ -134,8 +137,6 @@ export const COURSES = [
     icon: 'TrendingUp',
     accent: 'from-[#F59E0B] to-[#EF4444]',
     duration: '4 Months – 1 Year',
-    // Fee in ₹ for each course length (months → fee). Shown on cards, course page and in FAQs.
-    fees: { 4: 20000, 6: 30000, 12: 55000 },
     // What each course length covers (shown on packages and the course page).
     coverage: {
       4: 'Marketing fundamentals, website & SEO · SEO audit project',
@@ -173,8 +174,6 @@ export const COURSES = [
     icon: 'Megaphone',
     accent: 'from-[#EC4899] to-[#8B5CF6]',
     duration: '4 Months – 1 Year',
-    // Fee in ₹ for each course length (months → fee). Shown on cards, course page and in FAQs.
-    fees: { 4: 15000, 6: 22000, 12: 40000 },
     // What each course length covers (shown on packages and the course page).
     coverage: {
       4: 'Social strategy, content creation, reels & Canva · 30-day calendar',
@@ -210,8 +209,6 @@ export const COURSES = [
     icon: 'Wrench',
     accent: 'from-[#10B981] to-[#0B45A8]',
     duration: '4 Months – 1 Year',
-    // Fee in ₹ for each course length (months → fee). Shown on cards, course page and in FAQs.
-    fees: { 4: 18000, 6: 25000, 12: 40000 },
     // What each course length covers (shown on packages and the course page).
     coverage: {
       4: 'Electronics, laptop architecture, part replacement & software servicing',
@@ -286,19 +283,17 @@ export const COURSES = [
   },
 ]
 
-export const formatINR = (n) => `₹${n.toLocaleString('en-IN')}`
 export const LENGTH_LABEL = { 4: '4 Months', 6: '6 Months', 12: '1 Year' }
 export const PACKAGE_COURSES = COURSES.filter((c) => c.inPackage !== false)
 export const SEPARATE_COURSES = COURSES.filter((c) => c.inPackage === false)
-export const feeFrom = (c) => Math.min(...Object.values(c.fees))
 
-// Fill each course's fee FAQ from its fee table, so the answer never disagrees with the prices shown.
+// Fill each course's batch FAQ (no fee details are published on the site).
 for (const c of COURSES) {
   c.faqs = c.faqs.map((f) =>
     f === FEE_FAQ
       ? {
-          q: f.q,
-          a: `Fees: ${Object.entries(c.fees).map(([m, fee]) => `${LENGTH_LABEL[m]} – ${formatINR(fee)}`).join(', ')}. The fee is the same for online and offline batches. Batch timings are shared by our counsellor — contact us or message us on WhatsApp.`,
+          q: 'What are the batch timings and course lengths?',
+          a: 'Each course runs as a 4-month, 6-month or 1-year program, online or offline. Batch timings are shared by our counsellor — contact us or message us on WhatsApp.',
         }
       : f,
   )

@@ -7,7 +7,7 @@ import { getCourse } from '../data/courses'
 
 // What a student can actually do after each course — taken from each course's curriculum and projects.
 const OUTCOMES = [
-  { slug: 'artificial-intelligence', points: ['Build and train your own machine-learning models', 'Create an AI assistant with modern AI APIs', 'Deploy an AI app live on the cloud'] },
+  { slug: 'artificial-intelligence', points: ['Build and train your own machine-learning models', 'Build LLM-based assistants and AI agents', 'Deploy an AI-powered web application'] },
   { slug: 'programming-development', points: ['Write programs in C, C++ and Python', 'Build a complete web app with Django', 'Create and test your own REST API'] },
   { slug: 'web-designing', points: ['Design responsive websites from scratch', 'Add interactivity with JavaScript', 'Publish your own portfolio website online'] },
   { slug: 'digital-marketing', points: ['Rank a website on Google with SEO', 'Run Google and Meta ad campaigns', 'Track results in an analytics dashboard'] },
